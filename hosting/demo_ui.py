@@ -1,0 +1,199 @@
+"""Public demonstration UI; anonymous tokens stay in Streamlit's server session."""
+import os
+import logging
+import secrets
+import httpx
+import streamlit as st
+
+
+def clear_login():
+    for key in list(st.session_state): del st.session_state[key]
+    st.rerun()
+
+
+def request(method,path,**kwargs):
+    root=os.getenv('TRUSTFILL_API_ROOT','http://127.0.0.1:8000')
+    token=st.session_state.get('demo_token','')
+    headers={'Authorization':'Bearer '+token} if token else {}
+    try:
+        response=httpx.request(method,root+'/demo'+path,headers=headers,timeout=45,**kwargs)
+        response.raise_for_status()
+        return response
+    except httpx.HTTPStatusError as exc:
+        try: message=exc.response.json().get('detail','The request could not be completed.')
+        except ValueError: message='The demo service is temporarily unavailable.'
+        st.error(message)
+    except httpx.RequestError as exc:
+        logging.getLogger(__name__).warning('Demo gateway request failed: %s',type(exc).__name__)
+        st.error('The demo service is starting or temporarily unavailable. Please try again shortly.')
+    return None
+
+
+def access_gate():
+    mode=st.session_state.get('workspace_mode')
+    if mode=='private' and st.session_state.get('authenticated'): return mode
+    if mode=='demo' and st.session_state.get('demo_token'): return mode
+    st.title('TrustFill AI')
+    st.subheader('Draft security questionnaire answers. Review the evidence. Stay in control.')
+    st.write('TrustFill uses company policies to draft Excel and CSV responses with source quotations and confidence signals. A person reviews and approves every final answer.')
+    left,right=st.columns([1,1])
+    with left:
+        st.markdown('### Try the synthetic workspace')
+        st.write('No account or password required. Your edits and approvals are isolated from other reviewers.')
+        if st.button('Demo Login',type='primary',use_container_width=True):
+            response=request('POST','/sessions')
+            if response is not None:
+                st.session_state['demo_token']=response.json()['token']
+                st.session_state['workspace_mode']='demo'
+                st.rerun()
+        st.caption('MeridianCloud is fictional. Cached, source-checked examples work without Groq. No assessment answer is automatically approved.')
+    with right:
+        st.markdown('### A two-minute walkthrough')
+        st.markdown('1. Open **Demo Login**.\n2. Review a prepared answer and its citations.\n3. Edit or approve the three quick-review answers.\n4. Download a labelled draft or an approved selection.')
+        st.caption('Full workflow: Knowledge Base -> Questionnaire -> Generate -> Review -> Export. The original 60-question workbook is also available.')
+    with st.expander('Private workspace sign-in'):
+        password=os.getenv('UI_ACCESS_PASSWORD','')
+        if len(password)>=24:
+            with st.form('private-sign-in'):
+                entered=st.text_input('Workspace password',type='password')
+                submit=st.form_submit_button('Sign in to private workspace')
+            if submit:
+                if secrets.compare_digest(entered,password):
+                    st.session_state.update(authenticated=True,workspace_mode='private'); st.rerun()
+                else: st.error('Incorrect workspace password.')
+        else:
+            st.info('Private sign-in is not enabled on this instance. Demo Login remains available.')
+    st.caption('Human-supervised enterprise AI prototype | source quotations do not prove every claim | confidence is not a probability.')
+    st.stop()
+
+
+def show_result(result):
+    generated=result['generated']; confidence=result['confidence']
+    st.markdown('#### Answer')
+    st.write(generated['answer'])
+    cols=st.columns(3)
+    cols[0].metric('Evidence status',generated['answerability'].replace('_',' '))
+    cols[1].metric('Confidence',f"{confidence['score']}/100")
+    cols[2].metric('Review route','Needs attention' if confidence['needs_review'] else 'Standard review')
+    st.caption('Confidence is an uncalibrated heuristic, not a probability. Even high-confidence answers need review.')
+    if generated.get('missing_information'): st.warning('Missing information: '+'; '.join(generated['missing_information']))
+    if generated.get('warnings'): st.info('Model cautions: '+'; '.join(generated['warnings']))
+    if result.get('issues'): st.warning('Validation notices: '+'; '.join(result['issues']))
+    st.markdown('#### Source citations')
+    if not generated['citations']: st.info('No supporting citation was supplied. Insufficient evidence must not be turned into a documented No.')
+    labels={c['chunk_id']:f'E{i}' for i,c in enumerate(result['evidence'],1)}
+    for citation in generated['citations']:
+        with st.expander(f"{labels.get(citation['chunk_id'],'Source')} | {citation['document_id']} section {citation['section_id']}",expanded=True):
+            st.text(citation['quote'])
+    with st.expander('Confidence signals and retrieved passages'):
+        st.json({'signals':confidence['signals'],'verification':result['verification'],'evidence':result['evidence']})
+
+
+def render_demo():
+    with st.sidebar:
+        st.header('Reviewer demo')
+        st.caption('Synthetic data | isolated two-hour session | temporary storage')
+        step=st.radio('Workflow',['1 | Knowledge Base','2 | Questionnaire','3 | Generate','4 | Review','5 | Export'],index=3)
+        if st.button('Refresh saved progress'): st.rerun()
+        if st.button('Leave demo'): clear_login()
+    response=request('GET','/workspace')
+    if response is None:
+        if st.button('Return to Demo Login'): clear_login()
+        st.stop()
+    workspace=response.json()
+    st.title('TrustFill AI | MeridianCloud demo')
+    st.caption('Previously generated examples are labelled. Your edits and approvals never change the assessment workspace.')
+    project=st.selectbox('Questionnaire',workspace['projects'],format_func=lambda p:p['filename'],key='demo-project')
+    pid=project['id']; response=request('GET',f'/projects/{pid}/answers')
+    if response is None: st.stop()
+    answers=response.json(); running=any(a['status']=='processing' for a in answers)
+    saved=sum(bool(a.get('result')) and a['status'] not in {'pending','processing','error'} for a in answers)
+    failed=sum(a['status']=='error' for a in answers); approved=sum(a['review_status']=='approved' for a in answers)
+    cols=st.columns(4)
+    for column,label,value in zip(cols,['Questions','Saved drafts','Failed attempts','Approved'],[len(answers),saved,failed,approved]): column.metric(label,value)
+    if running: st.info('A controlled live attempt is running. Refresh saved progress to see its result; free-provider pacing can take several minutes.')
+    if step.startswith('1'):
+        st.header('Preloaded knowledge base')
+        st.write('Twelve original fictional MeridianCloud policy documents. The demo does not accept arbitrary public uploads.')
+        chunks=workspace['knowledge_base']['chunks']
+        for name in sorted({c['source_filename'] for c in chunks}):
+            with st.expander(name):
+                for c in chunks:
+                    if c['source_filename']==name:
+                        st.markdown('**'+c['section_title']+'**'); st.text(c['text'])
+    elif step.startswith('2'):
+        st.header('Choose a review path')
+        st.write('The quick-review CSV has three prepared examples: a supported answer, a documented negative and an insufficient-evidence answer. Approve them explicitly to try a final approved download. The original 60-question workbook has seven curated cached examples; its other questions are visibly not generated.')
+        st.dataframe([{'ID':a['question_data']['question_id'],'Question':a['question_data']['question'],
+                       'State':a['status'],'Origin':a['demo_origin'].replace('_',' ')} for a in answers],use_container_width=True,hide_index=True)
+    elif step.startswith('3'):
+        st.header('Controlled live generation')
+        info=workspace['live']; st.write(info['limits'])
+        st.info('Saved examples, review and exports work even when live generation is disabled or provider capacity is unavailable.')
+        if not info['allowed']:
+            if info['provider_paused']: st.warning('A provider limit was encountered. Live demo is paused; restore/use saved examples.')
+            elif info['session_attempt_used']: st.caption('This session has already used its one live attempt.')
+            elif not info['enabled'] or not info['configured']: st.caption('Live generation is not enabled on this instance.')
+            else: st.caption('The daily demo allowance has been used.')
+        candidates=[a for a in answers if a.get('demo_live_allowed')]
+        chosen=st.selectbox('Prepared question for the live attempt',candidates,format_func=lambda a:a['question_data']['question_id']+' | '+a['question_data']['question'])
+        st.caption('This re-runs the unchanged answering pipeline. Earlier edits and approvals are invalidated and retained in the audit history. Failed attempts count toward the limit.')
+        if st.button('Generate one answer live',type='primary',disabled=not info['allowed'] or running):
+            if request('POST',f"/answers/{chosen['id']}/generate") is not None: st.success('Live attempt scheduled. Use Refresh saved progress.'); st.rerun()
+    elif step.startswith('4'):
+        st.header('Review evidence and make a decision')
+        state=st.selectbox('Filter',['Prepared or generated','All questions','Low-confidence / incomplete','Needs review','Approved','Failed','Not generated'])
+        visible=[a for a in answers if state=='All questions' or
+                 (state=='Prepared or generated' and (a.get('result') or a['status']=='error')) or
+                 (state=='Low-confidence / incomplete' and (a.get('result') or {}).get('confidence',{}).get('needs_review')) or
+                 (state=='Needs review' and a['review_status']!='approved' and a.get('result')) or
+                 (state=='Approved' and a['review_status']=='approved') or
+                 (state=='Failed' and a['status']=='error') or (state=='Not generated' and a['status']=='pending')]
+        if not visible: st.info('No questions match this filter.'); st.stop()
+        answer=st.selectbox('Question to review',visible,format_func=lambda a:a['question_data']['question_id']+' | '+a['question_data']['question'])
+        aid=answer['id']; st.subheader(answer['question_data']['question'])
+        origin=answer['demo_origin']
+        if origin=='previously_generated':
+            st.info('Previously generated sample | quotations checked | implementation-assistant reviewed | not independent human validation. Your approval is still required.')
+        elif origin=='live_generated': st.success('New live-generated answer in this reviewer session. It has not received the earlier sample review.')
+        elif origin=='live_failed': st.error('The live attempt failed. This is a processing error, not an evidence abstention.')
+        else: st.info('This question has no prepared answer. Use a prepared example for immediate review.')
+        result=answer.get('result')
+        if answer.get('error'): st.error('Provider processing failed. Saved examples can still be restored and reviewed.')
+        if result: show_result(result)
+        elif answer.get('demo_saved_result'):
+            with st.expander('Previous saved example | reference only'): show_result(answer['demo_saved_result'])
+        if answer.get('demo_saved_result') and origin!='previously_generated':
+            if st.button('Restore saved example',disabled=answer['status']=='processing'):
+                if request('POST',f'/answers/{aid}/restore') is not None: st.rerun()
+        if result and answer['status'] not in {'pending','processing','error'}:
+            edited=st.text_area('Reviewed answer',answer.get('human_answer',result['generated']['answer']),key='demo-text-'+aid,height=150)
+            value=answer.get('response_value'); binary=answer['question_data']['response_type'].casefold().replace(' ','') in {'yes/no','yes-no','yesorno','boolean'}
+            if binary:
+                values=['Yes','No','Partial','Not applicable','Insufficient evidence']
+                value=st.selectbox('Categorical response',values,index=values.index(value) if value in values else None,key='demo-value-'+aid)
+            if answer.get('human_edited'): st.caption('Reviewer edited. Changes are not AI verified; the original AI draft remains above and in audit.')
+            cols=st.columns(2)
+            for column,label,action in [(cols[0],'Save edit','edit'),(cols[1],'Approve answer','approve')]:
+                if column.button(label,key='demo-'+action+aid):
+                    if action=='edit' or edited!=answer.get('human_answer',result['generated']['answer']) or value!=answer.get('response_value'):
+                        response=request('PATCH',f'/answers/{aid}',json={'action':'edit','answer':edited,'response_value':value})
+                        if response is None: st.stop()
+                    if action=='approve' and request('PATCH',f'/answers/{aid}',json={'action':'approve'}) is None: st.stop()
+                    st.rerun()
+        if st.button('View audit history',key='demo-audit'+aid):
+            response=request('GET',f'/answers/{aid}/audit')
+            if response is not None: st.json(response.json())
+    else:
+        st.header('Export your questionnaire')
+        unresolved=len(answers)-approved
+        if unresolved: st.warning(f'{unresolved} answers are not approved. Only a clearly labelled draft can be exported.')
+        else: st.success('All answers in this selected questionnaire were explicitly approved in your session.')
+        if project['question_count']==3: st.caption('This is the three-question derived quick-review CSV, not a completed 60-question submission.')
+        formats=['csv'] if project['question_count']==3 else ['xlsx','csv']
+        extension=st.selectbox('Download format',formats)
+        draft=st.checkbox('Download labelled draft',value=bool(unresolved),disabled=bool(unresolved))
+        if st.button('Prepare download',type='primary',disabled=running):
+            response=request('GET',f'/projects/{pid}/export',params={'draft':str(draft).lower(),'format':extension})
+            if response is not None: st.download_button('Download draft' if draft else 'Download approved selection',response.content,file_name=f'trustfill-demo-{"draft" if draft else "approved"}.{extension}')
+        st.caption('Session storage is temporary and expires. Download your work before leaving. Drafts are not final approved submissions.')

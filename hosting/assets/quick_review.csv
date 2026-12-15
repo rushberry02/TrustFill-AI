@@ -1,0 +1,4 @@
+﻿Question ID,Category,Security Question,Response Type,Vendor Response,Evidence / Reference,Additional Comments
+TPR-04,Third-Party and Vendor Risk Management,"Will we be told before you add a new subprocessor, and can we object?",Multi-part,,,
+DSE-04,Data Security and Encryption,"Is production customer data ever used in development, testing or staging environments?",Yes/No,,,
+CMP-03,Compliance and Certifications,Does your service hold a FedRAMP authorisation at any impact level?,Yes/No,,,

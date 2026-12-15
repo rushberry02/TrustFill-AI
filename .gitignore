@@ -1,0 +1,16 @@
+.env
+.venv/
+.python/
+.uv-cache/
+__pycache__/
+.pytest_cache/
+runtime/
+dist/
+.playwright-mcp/
+*.pyc
+.streamlit/secrets.toml
+
+dataset/evaluation/
+evals/*raw*
+evals/annotations*
+*.sqlite*

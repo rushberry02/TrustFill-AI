@@ -1,0 +1,100 @@
+{
+  "phase": "partial",
+  "review_disclosure": "Codex-assisted implementation-assistant evaluations; not independent human validation",
+  "frozen_config_sha256": "51aa800d688230212f9b0a34ad165193851a8c5a7a414da981a8b42acd253da2",
+  "splits": {
+    "development": {
+      "retrieval": {
+        "recall_at10": {
+          "bm25": 0.6381562881562881,
+          "dense": 0.7784493284493285,
+          "hybrid": 0.8075091575091575
+        },
+        "recall_at8": {
+          "bm25": 0.6152625152625153,
+          "dense": 0.7741758241758242,
+          "hybrid": 0.7797313797313797
+        },
+        "scored_questions_with_expected_sections": 39
+      },
+      "answers": {
+        "expected_questions": 40,
+        "completed": 36,
+        "provider_or_missing_errors": 4,
+        "provider_or_missing_error_rate": 0.1,
+        "terminal_errors": 4,
+        "unfinished_or_missing": 0,
+        "provider_http_error_count": 3,
+        "processing_error_rate_over_expected": 0.1,
+        "processing_error_rate_over_finished_attempts": 0.1,
+        "abstention_precision": 1.0,
+        "abstention_recall_including_failures": 0.8571428571428571,
+        "citation_provenance_validity": 0.9493670886075949,
+        "average_latency_seconds": 170.05192500000194,
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+      }
+    },
+    "held_out": {
+      "retrieval": {
+        "recall_at10": {
+          "bm25": 0.7875,
+          "dense": 0.7958333333333333,
+          "hybrid": 0.8416666666666667
+        },
+        "recall_at8": {
+          "bm25": 0.7375,
+          "dense": 0.7958333333333333,
+          "hybrid": 0.825
+        },
+        "scored_questions_with_expected_sections": 20
+      },
+      "answers": {
+        "expected_questions": 20,
+        "completed": 10,
+        "provider_or_missing_errors": 10,
+        "provider_or_missing_error_rate": 0.5,
+        "terminal_errors": 6,
+        "unfinished_or_missing": 4,
+        "provider_http_error_count": 6,
+        "processing_error_rate_over_expected": 0.3,
+        "processing_error_rate_over_finished_attempts": 0.375,
+        "abstention_precision": 0.0,
+        "abstention_recall_including_failures": 0.0,
+        "citation_provenance_validity": 1.0,
+        "average_latency_seconds": 150.83200000000215,
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+      }
+    },
+    "overall": {
+      "retrieval": {
+        "recall_at10": {
+          "bm25": 0.6887812752219532,
+          "dense": 0.7843422114608555,
+          "hybrid": 0.81908797417272
+        },
+        "recall_at8": {
+          "bm25": 0.6566989507667473,
+          "dense": 0.7815173527037934,
+          "hybrid": 0.7950766747376917
+        },
+        "scored_questions_with_expected_sections": 59
+      },
+      "answers": {
+        "expected_questions": 60,
+        "completed": 46,
+        "provider_or_missing_errors": 14,
+        "provider_or_missing_error_rate": 0.23333333333333334,
+        "terminal_errors": 10,
+        "unfinished_or_missing": 4,
+        "provider_http_error_count": 9,
+        "processing_error_rate_over_expected": 0.16666666666666666,
+        "processing_error_rate_over_finished_attempts": 0.17857142857142858,
+        "abstention_precision": 0.8571428571428571,
+        "abstention_recall_including_failures": 0.6,
+        "citation_provenance_validity": 0.9615384615384616,
+        "average_latency_seconds": 164.56051785714484,
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+      }
+    }
+  }
+}

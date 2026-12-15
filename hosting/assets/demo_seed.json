@@ -1,0 +1,1429 @@
+{
+  "disclosure": "Curated actual previous model outputs; source quotations checked and implementation-assistant reviewed. Not independent human validation or automatic submission approval. Not a representative performance sample.",
+  "seed_kb_id": "public-demo-seed",
+  "quick_question_ids": [
+    "TPR-04",
+    "DSE-04",
+    "CMP-03"
+  ],
+  "answers": [
+    {
+      "question_id": "TPR-04",
+      "source_generated_sha256": "c0e1994804fbce1956d26f612178eed56eaf69330d41e498fd0d06473a3af7b9",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "Customers are notified at least 30 days before a new subprocessor begins processing their data and may object on reasonable data protection grounds.",
+              "chunk_ids": [
+                "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f"
+              ]
+            },
+            {
+              "claim": "If the objection cannot be resolved, the customer may terminate the affected service.",
+              "chunk_ids": [
+                "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Will we be told before you add a new subprocessor?",
+              "supported": true,
+              "chunk_ids": [
+                "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f"
+              ]
+            },
+            {
+              "part": "Can we object to the addition of a new subprocessor?",
+              "supported": true,
+              "chunk_ids": [
+                "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f"
+              ]
+            }
+          ],
+          "answer": "Yes. The Privacy and Data Protection Policy states that customers receive at least 30 days' notice before a new subprocessor starts processing their data and may object on reasonable data\u2011protection grounds. If the objection cannot be resolved, the customer may terminate the affected service.",
+          "answerability": "supported",
+          "citations": [
+            {
+              "chunk_id": "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f",
+              "document_id": "MC-PRV-005",
+              "section_id": "5.2",
+              "quote": "Customers are notified at least 30 days before a new subprocessor begins processing their data and may object on reasonable data protection grounds. If the objection cannot be resolved, the customer may terminate the affected service."
+            }
+          ],
+          "missing_information": [],
+          "warnings": [
+            "The correction feedback notes a minor imprecision: the evidence specifies termination of the affected service, not termination of all services."
+          ],
+          "response_value": "Yes"
+        },
+        "confidence": {
+          "score": 92,
+          "level": "high",
+          "signals": {
+            "coverage": 1.0,
+            "retrieval_relevance": 0.484175146,
+            "citation_validity": 1.0,
+            "claim_support": 1.0,
+            "completeness": 1.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": false
+        },
+        "issues": [],
+        "verification": {
+          "claims_supported": true,
+          "complete": true,
+          "issues": []
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "5.2",
+            "section_title": "5.2 Changes",
+            "text": "Customers are notified at least 30 days before a new subprocessor begins processing their data and may object on reasonable data protection grounds. If the objection cannot be resolved, the customer may terminate the affected service.",
+            "content_hash": "2aba1b66cecaba2db7aee6c42f55461f560019845eef9a53627eb919a90045c1",
+            "chunk_id": "3e40656eeea8ce90c63c75125ebf82f0f48658298d707d6fe838537cf9f2f89f",
+            "dense_score": 0.479029804
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "5.1",
+            "section_title": "5.1 Transparency",
+            "text": "A current list of subprocessors is published on the company trust page.",
+            "content_hash": "5858ad4338850bcc074714b11254a46ef2611f4dd4daeedf33b69a50ce8ae940",
+            "chunk_id": "fe7dd8ad032df586c2d9fc09d1767963fb3b9eac8fdd6bee1a12ac918b125170",
+            "dense_score": 0.484175146
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-SDL-007",
+            "document_title": "Secure Software Development Lifecycle Policy",
+            "source_filename": "07_secure_sdlc.md",
+            "document_version": "2.8",
+            "effective_date": "14 December 2026",
+            "document_hash": "acf50b419fff55f8f0b748af03d3f4872aff244745afe269a80e8f095eda09b0",
+            "section_id": "2.1",
+            "section_title": "2.1 Threat Modelling",
+            "text": "Features that introduce new authentication flows, new external interfaces or new categories of personal data require a threat model using the STRIDE method and a security design review before implementation.",
+            "content_hash": "95d56ca0193fd08fdd398b15b293f4a397a0a201b52d5bca1b9654cbc4873bbc",
+            "chunk_id": "bd4c21d0de305376c1e3ae4346875d821dafbccff5fcf2b538335a8a77685f2e"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-TPR-011",
+            "document_title": "Third-Party Risk Management Policy",
+            "source_filename": "11_third_party_risk.md",
+            "document_version": "2.2",
+            "effective_date": "15 March 2026",
+            "document_hash": "fb626c384a11cfea4c6174cc24b412fef03d04982df627595bad45ff3a059680",
+            "section_id": "6",
+            "section_title": "6. Principal Subprocessors",
+            "text": "Current Critical vendors are Amazon Web Services (infrastructure hosting), a managed detection and response provider, a transactional email provider and a customer support ticketing provider. Payment processing for subscription invoices is handled by a separate third-party payment processor.",
+            "content_hash": "681fe59563b6273f3d2a6d71cdbc8376377b5d9d5570fe2e6e40e1e8846f3885",
+            "chunk_id": "40d5de6ff07e396f070381fc16343cd866fdae6e33a5152588b1a2d9e9fc0781",
+            "dense_score": 0.338211805
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "6.1",
+            "section_title": "6.1 Remote Working",
+            "text": "All critical roles can be performed remotely. The Denver and Pune offices host no production infrastructure, so loss of an office does not interrupt the platform.",
+            "content_hash": "dcdd15bc06755afb9807720ce7d1c9934ffb7785f775e5af92d8289379737949",
+            "chunk_id": "af99377d74c0332217c821d1df997d99dd1dc9341671a194691888e4458ba89d"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-INF-006",
+            "document_title": "Cloud Infrastructure and Network Security Policy",
+            "source_filename": "06_cloud_infrastructure_security.md",
+            "document_version": "3.0",
+            "effective_date": "15 February 2026",
+            "document_hash": "44bfc9db4f331b973da223555651fe7e2d4532150338ed1a5e476efcfd8bf86e",
+            "section_id": "4.1",
+            "section_title": "4.1 Infrastructure as Code",
+            "text": "Production resources are provisioned through version-controlled templates. Manual console changes are prohibited except during a declared incident and must be reconciled within 2 business days.",
+            "content_hash": "18d6219b9c511abe70da339f955680a52eba76d93e2c462fb186e8bc4e38a534",
+            "chunk_id": "eaae95decbd0156449cb8c0d8503c1db385dd8c70fcbf150a8ef9c1bf291c058",
+            "dense_score": 0.320496857
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "4.2",
+            "section_title": "4.2 Protection",
+            "text": "Backups are copied to the recovery region in the same jurisdiction, held in a separate backup account and protected by object lock so that they cannot be altered or deleted during the retention period. Encryption follows MC-DAT-004.",
+            "content_hash": "8dde40e32a1fc0fc43d8b4712d16f08a174b1f613ba9ad9ea1a6e064c3bf9cac",
+            "chunk_id": "1ff6d82fa9c4ba395e966e6d5d0214267000b9f762213abbed1bc7bcf5e1fd13"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "1.2",
+            "section_title": "1.2 Responsibilities",
+            "text": "Data owners assign classifications. Security Engineering sets cryptographic standards. Platform Engineering implements storage, key and deletion controls.",
+            "content_hash": "a48becc018a7e5dd0dec18a6cf684d32b63139691ed266cc2d7829c6bfcc83ad",
+            "chunk_id": "f7facee38c3d5c0c946d35d2ba90797dcb69f10987f7acec3175c1bfad7a751f",
+            "dense_score": 0.264022887
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "DSE-04",
+      "source_generated_sha256": "1e97fcdc0576beb81fe71d3992afbda169e7fcf3f9069de2b558711ef6a3c69d",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "Production Customer Data must not be copied to or used in development, test or staging environments; these environments use synthetic data only.",
+              "chunk_ids": [
+                "46fdf12ab5948ea3477c32f39447ee9377b66b3979d6422144d6f69463dd80fe"
+              ]
+            },
+            {
+              "claim": "Production, staging and development run in separate AWS accounts with no network peering, ensuring separation.",
+              "chunk_ids": [
+                "999811c4fc173d0b6ee5b45f170d92ea13cca3379c71d9628524fa1d9038ed12"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Whether production customer data is ever used in development, testing, or staging environments",
+              "supported": true,
+              "chunk_ids": [
+                "46fdf12ab5948ea3477c32f39447ee9377b66b3979d6422144d6f69463dd80fe",
+                "999811c4fc173d0b6ee5b45f170d92ea13cca3379c71d9628524fa1d9038ed12"
+              ]
+            }
+          ],
+          "answer": "No. The Data Classification and Encryption Policy explicitly prohibits copying or using production customer data in development, test, or staging environments, stating that only synthetic data is used. Additionally, environment separation is enforced via separate AWS accounts with no network peering.",
+          "answerability": "supported",
+          "citations": [
+            {
+              "chunk_id": "46fdf12ab5948ea3477c32f39447ee9377b66b3979d6422144d6f69463dd80fe",
+              "document_id": "MC-DAT-004",
+              "section_id": "5.1",
+              "quote": "Production Customer Data must not be copied to or used in development, test or staging environments. These environments use synthetic data only."
+            },
+            {
+              "chunk_id": "999811c4fc173d0b6ee5b45f170d92ea13cca3379c71d9628524fa1d9038ed12",
+              "document_id": "MC-INF-006",
+              "section_id": "2.2",
+              "quote": "Production, staging and development run in separate AWS accounts. There is no network peering between production and non-production accounts."
+            }
+          ],
+          "missing_information": [],
+          "warnings": [],
+          "response_value": "No"
+        },
+        "confidence": {
+          "score": 96,
+          "level": "high",
+          "signals": {
+            "coverage": 1.0,
+            "retrieval_relevance": 0.702995718,
+            "citation_validity": 1.0,
+            "claim_support": 1.0,
+            "completeness": 1.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": false
+        },
+        "issues": [],
+        "verification": {
+          "claims_supported": true,
+          "complete": true,
+          "issues": []
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "5.1",
+            "section_title": "5.1 Non-Production Environments",
+            "text": "Production Customer Data must not be copied to or used in development, test or staging environments. These environments use synthetic data only.",
+            "content_hash": "1cd60785411d4ac15d833f7b101a7fa70b6ea5d6d6141658f37a2feaa562f2b3",
+            "chunk_id": "46fdf12ab5948ea3477c32f39447ee9377b66b3979d6422144d6f69463dd80fe",
+            "dense_score": 0.702995718
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-INF-006",
+            "document_title": "Cloud Infrastructure and Network Security Policy",
+            "source_filename": "06_cloud_infrastructure_security.md",
+            "document_version": "3.0",
+            "effective_date": "15 February 2026",
+            "document_hash": "44bfc9db4f331b973da223555651fe7e2d4532150338ed1a5e476efcfd8bf86e",
+            "section_id": "2.2",
+            "section_title": "2.2 Environment Separation",
+            "text": "Production, staging and development run in separate AWS accounts. There is no network peering between production and non-production accounts.",
+            "content_hash": "e733cb1e5200645e47c2f7f14d5bbf9a3f1ef89c2995ba7df9b483f9e0e8c4c4",
+            "chunk_id": "999811c4fc173d0b6ee5b45f170d92ea13cca3379c71d9628524fa1d9038ed12",
+            "dense_score": 0.355728149
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "2.3",
+            "section_title": "2.3 Restrictions on Use",
+            "text": "MeridianCloud does not sell personal information and does not share it for cross-context behavioural advertising. Customer Data is not used to train machine learning models unless the customer has given written opt-in consent.",
+            "content_hash": "453d0b849938a513bee4b0357da576dcef11e073bcf01622f12af4ac014ea93a",
+            "chunk_id": "958ef47d23a7481205d9ff07844a7569c5f5db8b6e150f511ff3768afb41f875",
+            "dense_score": 0.33910507
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-TPR-011",
+            "document_title": "Third-Party Risk Management Policy",
+            "source_filename": "11_third_party_risk.md",
+            "document_version": "2.2",
+            "effective_date": "15 March 2026",
+            "document_hash": "fb626c384a11cfea4c6174cc24b412fef03d04982df627595bad45ff3a059680",
+            "section_id": "2.1",
+            "section_title": "2.1 Tiers",
+            "text": "| Tier | Criteria | Reassessment |\n|---|---|---|\n| Critical | Hosts Customer Data or is essential to service delivery | Annually |\n| High | Processes Customer Data or personal data, or has network access | Annually |\n| Moderate | Processes Confidential company information | Every 24 months |\n| Low | No access to sensitive information | At contract renewal |",
+            "content_hash": "8633220fe2434ec7c3abec77b9f6d96b6bd0b931616f5daf08ab8c8581aa37eb",
+            "chunk_id": "61b26bb5f60724866cdd8c401ab6be79ad3c435b2541365174ca36e34ba4b221",
+            "dense_score": 0.353008538
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "3.1",
+            "section_title": "3.1 Residency",
+            "text": "Customer Data is stored in the residency region selected by the customer. Data of EU-region tenants, including backups, remains within the European Union.",
+            "content_hash": "0f91d47a2e83358e66ef5c5f862cfc169ffcfd2f3e9a4387d2e8e260f813018e",
+            "chunk_id": "f66ebf294d6f670bc462cd849c9b2eb775d6a898d363b26a120904261da6b7e7",
+            "dense_score": 0.38456744
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "4.2",
+            "section_title": "4.2 Customer Responsibilities",
+            "text": "Customers are responsible for managing their own users and roles, deciding what data to upload, configuring authentication options for their tenant, and complying with the Acceptable Use Policy.",
+            "content_hash": "9a9792e4ef6836b3743ec042724bf8005fd91fb22a6735ff495ddf1975fcd8b0",
+            "chunk_id": "ea1fd47b9a63f31e9f4db2356499f9714e5c740ad1d11ce684bea7eda36602a2",
+            "dense_score": 0.382128894
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-SDL-007",
+            "document_title": "Secure Software Development Lifecycle Policy",
+            "source_filename": "07_secure_sdlc.md",
+            "document_version": "2.8",
+            "effective_date": "14 December 2026",
+            "document_hash": "acf50b419fff55f8f0b748af03d3f4872aff244745afe269a80e8f095eda09b0",
+            "section_id": "3.2",
+            "section_title": "3.2 Automated Security Testing",
+            "text": "- Static application security testing runs on every pull request.\n- Software composition analysis of open-source dependencies runs on every pull request and daily against the main branch.\n- Secret scanning runs on every commit.\n- Container images are scanned at build time.\n- Dynamic application security testing runs weekly against the staging environment.",
+            "content_hash": "b22337c630bf0085403303be896efd4066a7bef64baf226bbf92bd6ad552acfc",
+            "chunk_id": "c7f87ca2cf45fd46b412cb6300aff8a127b655c2e3c8fa0ac076952ce47f5eb2"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-SDL-007",
+            "document_title": "Secure Software Development Lifecycle Policy",
+            "source_filename": "07_secure_sdlc.md",
+            "document_version": "2.8",
+            "effective_date": "14 December 2026",
+            "document_hash": "acf50b419fff55f8f0b748af03d3f4872aff244745afe269a80e8f095eda09b0",
+            "section_id": "6",
+            "section_title": "6. Exceptions and Limitations",
+            "text": "Internal prototypes that never process Customer Data and never run in production are exempt from Sections 3.3 and 4. Custom workflows and scripts authored by customers are not reviewed by MeridianCloud.",
+            "content_hash": "6556b96fde007f0e91b340f45fb4f09c4f59eb82c53480a537176a59eed350e6",
+            "chunk_id": "b459252406e312ec3044d5ac4b4e1889f3fdcd785aab5c28af184165010b8fbb",
+            "dense_score": 0.372771084
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "CMP-03",
+      "source_generated_sha256": "7918cd43c0d87a9f607b6645146003b3d29a03bcd74befba2b61d5c81183f85f",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [],
+          "question_parts": [
+            {
+              "part": "FedRAMP authorisation status",
+              "supported": false,
+              "chunk_ids": []
+            }
+          ],
+          "answer": "The supplied evidence does not contain any statement confirming or denying a FedRAMP authorisation at any impact level.",
+          "answerability": "insufficient_evidence",
+          "citations": [],
+          "missing_information": [
+            "Explicit statement of FedRAMP authorisation (Yes/No) at any impact level"
+          ],
+          "warnings": [],
+          "response_value": "Insufficient evidence"
+        },
+        "confidence": {
+          "score": 30,
+          "level": "low",
+          "signals": {
+            "coverage": 0.0,
+            "retrieval_relevance": 0.35026291,
+            "citation_validity": 1.0,
+            "claim_support": 0.0,
+            "completeness": 0.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": true
+        },
+        "issues": [
+          "The provided evidence contains no mention of FedRAMP authorisation at any impact level, so the question cannot be definitively answered (Yes or No) from the available documents. The draft correctly abstains, but the question remains unanswered."
+        ],
+        "verification": {
+          "claims_supported": true,
+          "complete": false,
+          "issues": [
+            "The provided evidence contains no mention of FedRAMP authorisation at any impact level, so the question cannot be definitively answered (Yes or No) from the available documents. The draft correctly abstains, but the question remains unanswered."
+          ]
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "1.2",
+            "section_title": "1.2 Responsibilities",
+            "text": "The Data Protection Officer (DPO) oversees privacy compliance, advises on assessments and handles privacy enquiries at privacy@meridiancloud.example. Product teams apply privacy by design.",
+            "content_hash": "20beee8427c7fca35e2a21f9a30f8c818bea8d5e7bd189de74fccb2884b2ded5",
+            "chunk_id": "590436b1dcef4c95f782a262b13fa1b9c5ac2ea65a99b1cf97f1ad3efe8d3831",
+            "dense_score": 0.35026291
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "4.2",
+            "section_title": "4.2 Impact Assessments",
+            "text": "A Data Protection Impact Assessment is completed before launching any processing likely to result in a high risk to individuals.",
+            "content_hash": "b9615f35fc653fa6d0b6625d8611dd2e4b0602f4552d1dc41e928df39181a79a",
+            "chunk_id": "f12aed679975f0d5545971921023a90358c4f1ab5b44bf4277b4926419b64706"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-IAM-003",
+            "document_title": "Identity and Access Management Policy",
+            "source_filename": "03_identity_access_management.md",
+            "document_version": "4.1",
+            "effective_date": "1 April 2026",
+            "document_hash": "6340fdc7008fb1d351d872ec8bd3c7e1bebcb70984cc9f587e9b4970145fc9da",
+            "section_id": "2.1",
+            "section_title": "2.1 Least Privilege and Role-Based Access",
+            "text": "Access is granted through role-based access control according to least privilege and need-to-know. Access requests are raised in the ticketing system and require approval from the requester's manager and the system owner.",
+            "content_hash": "0df23c59b0c24e33dfcdbfda766ff30d7de565340574cd97dedde2a44ac9fb50",
+            "chunk_id": "f305bb759d15ffc8f30f3d692404793b763f4bf5cfef9ccc66555f2298ee24aa",
+            "dense_score": 0.333529
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "2.3",
+            "section_title": "2.3 Availability Commitment",
+            "text": "The standard service level agreement commits to 99.9% monthly availability, excluding scheduled maintenance.",
+            "content_hash": "7c1933ff504d37c7f3f28dde018337f7f5b8c650c074a462d46a32f7b1430d89",
+            "chunk_id": "1d34d77ba4401188a1237ee7eed1afa32e0ba301d45113a19bf6cb47de4010dc"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-SEC-002",
+            "document_title": "Information Security Policy",
+            "source_filename": "02_information_security_policy.md",
+            "document_version": "5.0",
+            "effective_date": "15 January 2026",
+            "document_hash": "b1011745dabd3714d752bd11cbee3faa20f6315b41fa173d23a73c8e58bb7418",
+            "section_id": "7",
+            "section_title": "7. Limitations",
+            "text": "This policy does not govern the security of customer-operated systems that connect to the services.",
+            "content_hash": "b7eaff530d0d71341e8ad0d56a8a262a6795a0a2878b5bd15fcb12ef22aec9c0",
+            "chunk_id": "4aed0633cb2aaaf09051a132552a94b3d7dcb73587eeee50bef059ffacc5e543",
+            "dense_score": 0.333375216
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "3.1",
+            "section_title": "3.1 Infrastructure",
+            "text": "Production services run entirely on Amazon Web Services (AWS). MeridianCloud does not own or operate any data centre. Customers select a United States or European Union data residency region at contract signature.",
+            "content_hash": "76b02438fd97263c6fc44d0a961c1b5b4441c5a9fd496635793d766263770292",
+            "chunk_id": "09f4be5b214bb81a68e56927f188b81caea32f60ed7d4a3c66c3dfef59835522"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-IRP-008",
+            "document_title": "Incident Response Plan",
+            "source_filename": "08_incident_response.md",
+            "document_version": "4.3",
+            "effective_date": "1 August 2026",
+            "document_hash": "a67a910146d4801964740c126391c78a3e7eadc1bb72ad9f2a18e11ff019b56b",
+            "section_id": "3.1",
+            "section_title": "3.1 Levels and Response Targets",
+            "text": "| Severity | Description | Acknowledgement target |\n|---|---|---|\n| SEV1 | Confirmed Customer Data exposure or full platform outage | 15 minutes |\n| SEV2 | Significant degradation or likely compromise of a production system | 30 minutes |\n| SEV3 | Contained security issue with limited impact | 4 business hours |\n| SEV4 | Minor policy violation or informational event | 2 business days |",
+            "content_hash": "0ce93051583f280462a277116f0e2443b8bdadc84a1bd9ea563890c6f78472a7",
+            "chunk_id": "799a8380300eba750eab747f14057ad1940910d002b59f820db88967fdc7429a",
+            "dense_score": 0.329266101
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "2.1",
+            "section_title": "2.1 Frequency",
+            "text": "A business impact analysis is performed annually and determines service tiers and recovery priorities.",
+            "content_hash": "7870904237cfcc627718de5ee29e820fad2e96a2916e857083cda4f854bad57a",
+            "chunk_id": "0842ff6a52d7e96b87defcff9a12fa87e8a9f3713b4449c7250a69e53cc747f5"
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "IAM-02",
+      "source_generated_sha256": "d9346fa0785e719bc45da3eadee1488d2a30310bdeedce334c28931b7f62eea5",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "System owners review privileged and production access quarterly.",
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            },
+            {
+              "claim": "All other access to in-scope business applications is reviewed semi-annually.",
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            },
+            {
+              "claim": "Access not re-certified within 10 business days of the review opening is revoked.",
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Interval for re-certifying privileged and production access",
+              "supported": true,
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            },
+            {
+              "part": "Interval for re-certifying all other in\u2011scope business application access",
+              "supported": true,
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            },
+            {
+              "part": "Outcome for access that is not confirmed within the defined timeframe",
+              "supported": true,
+              "chunk_ids": [
+                "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52"
+              ]
+            }
+          ],
+          "answer": "Privileged and production access is re\u2011certified quarterly. All other in\u2011scope business\u2011application access is re\u2011certified semi\u2011annually. If any access is not re\u2011certified within 10 business days after the review period opens, that access is revoked.",
+          "answerability": "supported",
+          "citations": [
+            {
+              "chunk_id": "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52",
+              "document_id": "MC-IAM-003",
+              "section_id": "5.4",
+              "quote": "System owners review privileged and production access quarterly. All other access to in-scope business applications is reviewed semi-annually. Access not re-certified within 10 business days of the review opening is revoked."
+            }
+          ],
+          "missing_information": [],
+          "warnings": [],
+          "response_value": "Yes"
+        },
+        "confidence": {
+          "score": 92,
+          "level": "high",
+          "signals": {
+            "coverage": 1.0,
+            "retrieval_relevance": 0.467707932,
+            "citation_validity": 1.0,
+            "claim_support": 1.0,
+            "completeness": 1.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": false
+        },
+        "issues": [],
+        "verification": {
+          "claims_supported": true,
+          "complete": true,
+          "issues": []
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-IAM-003",
+            "document_title": "Identity and Access Management Policy",
+            "source_filename": "03_identity_access_management.md",
+            "document_version": "4.1",
+            "effective_date": "1 April 2026",
+            "document_hash": "6340fdc7008fb1d351d872ec8bd3c7e1bebcb70984cc9f587e9b4970145fc9da",
+            "section_id": "5.4",
+            "section_title": "5.4 Access Reviews",
+            "text": "System owners review privileged and production access quarterly. All other access to in-scope business applications is reviewed semi-annually. Access not re-certified within 10 business days of the review opening is revoked.",
+            "content_hash": "884c4928494400042fa64d6f5183778502170d6cc4eded2b34f007e5e1ebc162",
+            "chunk_id": "bcd4c1289d73f2665a19a0a7b00323e88f6cd45c6cf17a81a0d6b297062e6d52",
+            "dense_score": 0.467707932
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-CMP-012",
+            "document_title": "Compliance and Employee Security Awareness Policy",
+            "source_filename": "12_compliance_awareness.md",
+            "document_version": "3.3",
+            "effective_date": "1 November 2026",
+            "document_hash": "3457aa840007d02f5e65f7acd51d8b7c0cc3c71e75c6cbd10d866f86b4eb8df1",
+            "section_id": "2.3",
+            "section_title": "2.3 ISO/IEC 27001",
+            "text": "MeridianCloud is not currently certified to ISO/IEC 27001. A certification readiness programme is under way with a target of 2027; the target is not a commitment.",
+            "content_hash": "f829682e6717970b65e83dcd4c5817b9677862b7c447bb8f036b91dd93c7ea74",
+            "chunk_id": "991bdb0099cb90348eb49420d2779ef97252a6c46de683338f6ab881035d9bd9",
+            "dense_score": 0.393437952
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-CMP-012",
+            "document_title": "Compliance and Employee Security Awareness Policy",
+            "source_filename": "12_compliance_awareness.md",
+            "document_version": "3.3",
+            "effective_date": "1 November 2026",
+            "document_hash": "3457aa840007d02f5e65f7acd51d8b7c0cc3c71e75c6cbd10d866f86b4eb8df1",
+            "section_id": "3.2",
+            "section_title": "3.2 Agreements",
+            "text": "All personnel sign confidentiality agreements before receiving access. Confidentiality obligations continue after employment ends.",
+            "content_hash": "77e37d8ebdf3c41b96a795f910290a5a6c8618d1b6bca2b4611e53c10bebc2ac",
+            "chunk_id": "88600bd9304f5db83d08ce3bd5c9ac3a608270fad103f05463b05ba7491c6f24",
+            "dense_score": 0.427016407
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "4.2",
+            "section_title": "4.2 Customer Responsibilities",
+            "text": "Customers are responsible for managing their own users and roles, deciding what data to upload, configuring authentication options for their tenant, and complying with the Acceptable Use Policy.",
+            "content_hash": "9a9792e4ef6836b3743ec042724bf8005fd91fb22a6735ff495ddf1975fcd8b0",
+            "chunk_id": "ea1fd47b9a63f31e9f4db2356499f9714e5c740ad1d11ce684bea7eda36602a2"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "2.1",
+            "section_title": "2.1 Levels",
+            "text": "- Public: approved for release.\n- Internal: routine business information.\n- Confidential: sensitive business information such as contracts, financials and employee records.\n- Restricted: Customer Data, authentication secrets and cryptographic material.",
+            "content_hash": "74692d96bd48e94a40a652098bb65164effd4ab886f6860b00917545c7d5e114",
+            "chunk_id": "a31e17131d2f81a1127d1360a14e78ed085ea90abd172c513e2e4ea17cf82aef",
+            "dense_score": 0.417946488
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-INF-006",
+            "document_title": "Cloud Infrastructure and Network Security Policy",
+            "source_filename": "06_cloud_infrastructure_security.md",
+            "document_version": "3.0",
+            "effective_date": "15 February 2026",
+            "document_hash": "44bfc9db4f331b973da223555651fe7e2d4532150338ed1a5e476efcfd8bf86e",
+            "section_id": "3.4",
+            "section_title": "3.4 Administrative Access",
+            "text": "Engineers reach production only through an identity-aware access gateway that verifies both user identity and device posture. No SSH or remote desktop ports are exposed to the internet.",
+            "content_hash": "2f06c057fdcbeb3b5b55fb27943adbedfb744309f949395eb2d53bc4b333c165",
+            "chunk_id": "3c7bc9e96cb43e8c4df1fc3459ca9eaf472c438140e5f301efc5f44dbfb82d34"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-VPM-010",
+            "document_title": "Vulnerability and Patch Management Policy",
+            "source_filename": "10_vulnerability_management.md",
+            "document_version": "2.6",
+            "effective_date": "14 December 2026",
+            "document_hash": "9d447ed59686586132a82f545199f864ed3a058f051bb117d30fd56a098813ab",
+            "section_id": "5.1",
+            "section_title": "5.1 Risk Acceptance",
+            "text": "If a timeline cannot be met, the system owner must file an exception with compensating controls before the due date. The CISO approves it for no longer than 90 days. Where the residual risk is rated High or Critical, acceptance also requires the approvals set out in MC-SEC-002 section 3.2.",
+            "content_hash": "1287cd2ee13ef8bd20520292448f520a145144d6efcdadcbbbc1cd501735041a",
+            "chunk_id": "a3907051eda4be7e1bc47bf39578f88ae73a1d1c4e0d39bd820e5e1ba57aa095",
+            "dense_score": 0.414460063
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-IAM-003",
+            "document_title": "Identity and Access Management Policy",
+            "source_filename": "03_identity_access_management.md",
+            "document_version": "4.1",
+            "effective_date": "1 April 2026",
+            "document_hash": "6340fdc7008fb1d351d872ec8bd3c7e1bebcb70984cc9f587e9b4970145fc9da",
+            "section_id": "2.2",
+            "section_title": "2.2 Unique Identity",
+            "text": "Every user has a unique account. Shared or generic user accounts are prohibited. The only exception is the emergency access accounts described in Section 4.3.",
+            "content_hash": "affc99b572aa0053709612e3754ad81b155a891550be6a7e12c7a1cc8b9afb54",
+            "chunk_id": "73ad97999394b465760c470f78c8b5c6d65290291b0f526674f54bf9a5e54b6f"
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "DSE-01",
+      "source_generated_sha256": "00f353cd764b9c813df3607c6618ec64acfdf473d4d91ca7de38843f0d5357aa",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "Restricted and Confidential data stored in production is encrypted at rest using AES-256.",
+              "chunk_ids": [
+                "7e0c9a7166b3a797e5818cb17404d37765fc820898a5ba25e071bb65869e1450"
+              ]
+            },
+            {
+              "claim": "Data transmitted over public networks is protected with TLS 1.2 or higher, with TLS 1.3 preferred; SSL, TLS 1.0 and TLS 1.1 are disabled.",
+              "chunk_ids": [
+                "ce8449e4b6270b4412a4b2cc6c5b63b36d6d0ce9ad7ebb771802c8249d5237c7"
+              ]
+            },
+            {
+              "claim": "Traffic between services inside the production network is also encrypted with TLS.",
+              "chunk_ids": [
+                "ce8449e4b6270b4412a4b2cc6c5b63b36d6d0ce9ad7ebb771802c8249d5237c7"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Encryption standards for customer data at rest",
+              "supported": true,
+              "chunk_ids": [
+                "7e0c9a7166b3a797e5818cb17404d37765fc820898a5ba25e071bb65869e1450"
+              ]
+            },
+            {
+              "part": "Encryption standards for customer data in transit",
+              "supported": true,
+              "chunk_ids": [
+                "ce8449e4b6270b4412a4b2cc6c5b63b36d6d0ce9ad7ebb771802c8249d5237c7"
+              ]
+            }
+          ],
+          "answer": "At rest, Restricted and Confidential data in production (including databases, object storage, search indexes and backups) is encrypted with AES\u2011256. This coverage is limited to data classified as Restricted or Confidential; the policy does not explicitly state that all customer data, regardless of classification, is encrypted at rest. In transit, data sent over public networks is protected with TLS\u202f1.2 or higher (TLS\u202f1.3 is preferred) and older protocols (SSL, TLS\u202f1.0, TLS\u202f1.1) are disabled. Additionally, traffic between services inside the production network is encrypted with TLS.",
+          "answerability": "partially_supported",
+          "citations": [
+            {
+              "chunk_id": "7e0c9a7166b3a797e5818cb17404d37765fc820898a5ba25e071bb65869e1450",
+              "document_id": "MC-DAT-004",
+              "section_id": "3.1",
+              "quote": "All Restricted and Confidential data stored in production, including databases, object storage, search indexes and backups, is encrypted using AES-256."
+            },
+            {
+              "chunk_id": "ce8449e4b6270b4412a4b2cc6c5b63b36d6d0ce9ad7ebb771802c8249d5237c7",
+              "document_id": "MC-DAT-004",
+              "section_id": "3.2",
+              "quote": "Data transmitted over public networks is protected with TLS 1.2 or higher, and TLS 1.3 is preferred. SSL, TLS 1.0 and TLS 1.1 are disabled. Traffic between services inside the production network is also encrypted with TLS."
+            }
+          ],
+          "missing_information": [
+            "Evidence that customer data classified below Restricted/Confidential is encrypted at rest."
+          ],
+          "warnings": [
+            "Scope limitation: the at\u2011rest encryption statement applies only to data classified as Restricted or Confidential, not necessarily to all customer data."
+          ],
+          "response_value": "Partial"
+        },
+        "confidence": {
+          "score": 47,
+          "level": "low",
+          "signals": {
+            "coverage": 0.5,
+            "retrieval_relevance": 0.653326631,
+            "citation_validity": 1.0,
+            "claim_support": 0.0,
+            "completeness": 0.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": true
+        },
+        "issues": [
+          "The in-transit evidence (E2) refers to 'Data transmitted over public networks' generally, not specifically 'customer data.' While reasonable to infer it covers customer data, the evidence does not explicitly scope it to customer data.",
+          "The question asks about 'customer data' at rest, but the evidence (E1) only explicitly documents AES-256 encryption for data classified as 'Restricted and Confidential.' It does not confirm that all customer data (regardless of classification) is encrypted at rest. The draft correctly notes this scope limitation but the requested component is not fully answered."
+        ],
+        "verification": {
+          "claims_supported": true,
+          "complete": false,
+          "issues": [
+            "The question asks about 'customer data' at rest, but the evidence (E1) only explicitly documents AES-256 encryption for data classified as 'Restricted and Confidential.' It does not confirm that all customer data (regardless of classification) is encrypted at rest. The draft correctly notes this scope limitation but the requested component is not fully answered.",
+            "The in-transit evidence (E2) refers to 'Data transmitted over public networks' generally, not specifically 'customer data.' While reasonable to infer it covers customer data, the evidence does not explicitly scope it to customer data."
+          ]
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "3.1",
+            "section_title": "3.1 Data at Rest",
+            "text": "All Restricted and Confidential data stored in production, including databases, object storage, search indexes and backups, is encrypted using AES-256.",
+            "content_hash": "9704058dadb01d32b180c05e463d9f5fe60e6f52fcda31ce760894dcf398aa1e",
+            "chunk_id": "7e0c9a7166b3a797e5818cb17404d37765fc820898a5ba25e071bb65869e1450",
+            "dense_score": 0.565918744
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "3.2",
+            "section_title": "3.2 Data in Transit",
+            "text": "Data transmitted over public networks is protected with TLS 1.2 or higher, and TLS 1.3 is preferred. SSL, TLS 1.0 and TLS 1.1 are disabled. Traffic between services inside the production network is also encrypted with TLS.",
+            "content_hash": "b0dd69342d77ba741e38974ec605b7f27bd6cb1661598004ce17aa09bd194ec6",
+            "chunk_id": "ce8449e4b6270b4412a4b2cc6c5b63b36d6d0ce9ad7ebb771802c8249d5237c7",
+            "dense_score": 0.653326631
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "4.2",
+            "section_title": "4.2 Customer Responsibilities",
+            "text": "Customers are responsible for managing their own users and roles, deciding what data to upload, configuring authentication options for their tenant, and complying with the Acceptable Use Policy.",
+            "content_hash": "9a9792e4ef6836b3743ec042724bf8005fd91fb22a6735ff495ddf1975fcd8b0",
+            "chunk_id": "ea1fd47b9a63f31e9f4db2356499f9714e5c740ad1d11ce684bea7eda36602a2",
+            "dense_score": 0.413371384
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "4.2",
+            "section_title": "4.2 Envelope Encryption",
+            "text": "MeridianVault uses envelope encryption with a unique data encryption key for each tenant.",
+            "content_hash": "14d9ed00bd5e29d6d15ec3fb2a1add1304c7755908045365b9a13f4bd0b9da62",
+            "chunk_id": "1470253b742290d5c9051cdd44b79a7813e84021032f680cbb574d29b5b43c4b",
+            "dense_score": 0.525803089
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "",
+            "section_title": "Data Classification and Encryption Policy",
+            "text": "| Field | Value |\n|---|---|\n| Document ID | MC-DAT-004 |\n| Document Title | Data Classification and Encryption Policy |\n| Version | 3.4 |\n| Effective Date | 1 May 2026 |\n| Document Owner | Director of Security Engineering |\n| Review Frequency | Annual |\n| Classification | Internal |\n\nMeridianCloud Technologies is a fictional company. This document is synthetic.",
+            "content_hash": "09042c654d22658d2a328b9ec727e9d621d9d18dc3dd8773971520e675fd3fbf",
+            "chunk_id": "bbbb2af7890f5c77711ca0eee13d643c759fc3fbfdbffc057cde45822d3af2e2",
+            "dense_score": 0.409247249
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-SDL-007",
+            "document_title": "Secure Software Development Lifecycle Policy",
+            "source_filename": "07_secure_sdlc.md",
+            "document_version": "2.8",
+            "effective_date": "14 December 2026",
+            "document_hash": "acf50b419fff55f8f0b748af03d3f4872aff244745afe269a80e8f095eda09b0",
+            "section_id": "2.2",
+            "section_title": "2.2 Coding Standards",
+            "text": "Developers follow internal secure coding standards based on the OWASP Top 10 and the OWASP Application Security Verification Standard.",
+            "content_hash": "f7c63a88ff5ba66bf535ad98bd10325f062d1a93a1ac8cebcc4af25fb0ef6d75",
+            "chunk_id": "74d737452343afce4b7704e890a011605ac32ca9dcbc536be670e883e88b8778"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "3.3",
+            "section_title": "3.3 Endpoints",
+            "text": "Company laptops use full-disk encryption enforced through mobile device management. Writing Restricted data to removable media is prohibited and technically blocked.",
+            "content_hash": "6cedcd9d9882e1c1300553f10866788ae37b8a49805d5bfc6c5ce1640cda0251",
+            "chunk_id": "fda88f95e579841789f490031df2d78f67531f23acc526293d132e5d3d50aa66",
+            "dense_score": 0.468930811
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "1.2",
+            "section_title": "1.2 Responsibilities",
+            "text": "Data owners assign classifications. Security Engineering sets cryptographic standards. Platform Engineering implements storage, key and deletion controls.",
+            "content_hash": "a48becc018a7e5dd0dec18a6cf684d32b63139691ed266cc2d7829c6bfcc83ad",
+            "chunk_id": "f7facee38c3d5c0c946d35d2ba90797dcb69f10987f7acec3175c1bfad7a751f"
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "BCD-01",
+      "source_generated_sha256": "304902cd18ae495e3e8a5e1419b1b336ce17e575a06a866803af9184a9c8b078",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "MeridianFlow has a Recovery Time Objective (RTO) of 4 hours.",
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "claim": "MeridianFlow has a Recovery Point Objective (RPO) of 15 minutes.",
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "claim": "MeridianVault has a Recovery Time Objective (RTO) of 4 hours.",
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "claim": "MeridianVault has a Recovery Point Objective (RPO) of 15 minutes.",
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "claim": "The stated recovery objectives are targets for a regional disaster and are not contractual guarantees unless specifically stated in the customer agreement.",
+              "chunk_ids": [
+                "ac0dda6396835474dd1e9c3c47b8d275f871e27bf3f699d37a10850a1d60c22b"
+              ]
+            },
+            {
+              "claim": "Customer-side integrations and third\u2011party systems connected through Integration Hub are excluded from these recovery objectives.",
+              "chunk_ids": [
+                "ac0dda6396835474dd1e9c3c47b8d275f871e27bf3f699d37a10850a1d60c22b"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Recovery Time Objective for core workflow service (MeridianFlow)",
+              "supported": true,
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "part": "Recovery Point Objective for core workflow service (MeridianFlow)",
+              "supported": true,
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "part": "Recovery Time Objective for document management service (MeridianVault)",
+              "supported": true,
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            },
+            {
+              "part": "Recovery Point Objective for document management service (MeridianVault)",
+              "supported": true,
+              "chunk_ids": [
+                "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d"
+              ]
+            }
+          ],
+          "answer": "MeridianFlow (core workflow) and MeridianVault (document management) each have a target Recovery Time Objective of 4\u202fhours and a target Recovery Point Objective of 15\u202fminutes. These objectives are defined as targets for a regional disaster and are not contractual guarantees unless expressly stated in a customer agreement; integrations and third\u2011party systems via Integration Hub are excluded.",
+          "answerability": "supported",
+          "citations": [
+            {
+              "chunk_id": "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d",
+              "document_id": "MC-BCP-009",
+              "section_id": "2.2",
+              "quote": "| MeridianFlow | Tier 1 | 4 hours | 15 minutes |\n| MeridianVault | Tier 1 | 4 hours | 15 minutes |"
+            },
+            {
+              "chunk_id": "ac0dda6396835474dd1e9c3c47b8d275f871e27bf3f699d37a10850a1d60c22b",
+              "document_id": "MC-BCP-009",
+              "section_id": "7",
+              "quote": "Recovery objectives are targets for a regional disaster and are not contractual guarantees unless stated in the customer agreement. Customer-side integrations and third-party systems connected through Integration Hub are excluded."
+            }
+          ],
+          "missing_information": [],
+          "warnings": [
+            "The recovery objectives are stated as targets, not guaranteed service levels."
+          ],
+          "response_value": "Partial"
+        },
+        "confidence": {
+          "score": 94,
+          "level": "high",
+          "signals": {
+            "coverage": 1.0,
+            "retrieval_relevance": 0.569406152,
+            "citation_validity": 1.0,
+            "claim_support": 1.0,
+            "completeness": 1.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": false
+        },
+        "issues": [],
+        "verification": {
+          "claims_supported": true,
+          "complete": true,
+          "issues": []
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "2.2",
+            "section_title": "2.2 Recovery Objectives",
+            "text": "| Service | Tier | Recovery Time Objective | Recovery Point Objective |\n|---|---|---|---|\n| MeridianFlow | Tier 1 | 4 hours | 15 minutes |\n| MeridianVault | Tier 1 | 4 hours | 15 minutes |\n| Integration Hub | Tier 2 | 8 hours | 1 hour |",
+            "content_hash": "1675945680eed65e8ce03bf0a9dcca42dfcbc8da580e04d22e458b8390b800e9",
+            "chunk_id": "97e62ff77be294aa9032fc3a79f1427f56e61946894749517478ddb3cf06e37d",
+            "dense_score": 0.569406152
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "4.1",
+            "section_title": "4.1 Schedule and Retention",
+            "text": "Databases use continuous point-in-time recovery, supplemented by daily snapshots. All backups are retained for 35 days and then deleted automatically.",
+            "content_hash": "566e7c66712ca4daf39c77dfbbece9a14a21620aa3dc3bf4d53a40bd2135212d",
+            "chunk_id": "13a7a734ff68f49219f5f0a0488a498f839e83268ddd4218af0dfd298b8cd64d",
+            "dense_score": 0.453727394
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "7",
+            "section_title": "7. Exceptions and Limitations",
+            "text": "Recovery objectives are targets for a regional disaster and are not contractual guarantees unless stated in the customer agreement. Customer-side integrations and third-party systems connected through Integration Hub are excluded.",
+            "content_hash": "be0d6718b9b1473a7d9ef3001c106c3283d62946fb65aa616641ff021e10b563",
+            "chunk_id": "ac0dda6396835474dd1e9c3c47b8d275f871e27bf3f699d37a10850a1d60c22b",
+            "dense_score": 0.445611656
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "5.1",
+            "section_title": "5.1 Disaster Recovery Exercise",
+            "text": "A regional failover exercise is conducted at least once per year and its results are compared with the recovery objectives. Gaps are tracked as corrective actions.",
+            "content_hash": "407c818bb91f4f697eb27b11c3ae7fc1202c227aa369424b2a942ee5b4b5ac4f",
+            "chunk_id": "18233f926effe1ddaf0dcb823a78c4513bf7428804748507c827c48c8ed1833a",
+            "dense_score": 0.406142682
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "2.1",
+            "section_title": "2.1 Product Portfolio",
+            "text": "- MeridianFlow: a no-code workflow automation engine for approvals, case routing and task orchestration.\n- MeridianVault: structured data and document management with versioning, retention rules and search.\n- Integration Hub: REST APIs, webhooks and prebuilt connectors to customer business systems.\n- MeridianInsights: an optional reporting and analytics add-on providing dashboards over workflow and record data.",
+            "content_hash": "3b8c7f2b5703b12ba90e4314524b7866fe6e07a590f62d4b57cd59ccd8eb5a9c",
+            "chunk_id": "b66caffd3f4295d31526c800c041ee60cb7e023b75f113b2098bb1bd397c11dd",
+            "dense_score": 0.378719449
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "",
+            "section_title": "Business Continuity and Disaster Recovery Plan",
+            "text": "| Field | Value |\n|---|---|\n| Document ID | MC-BCP-009 |\n| Document Title | Business Continuity and Disaster Recovery Plan |\n| Version | 3.1 |\n| Effective Date | 1 September 2026 |\n| Document Owner | Vice President of Platform Engineering |\n| Review Frequency | Annual |\n| Classification | Internal |\n\nMeridianCloud Technologies is a fictional company. This document is synthetic.",
+            "content_hash": "137e9457f717ec87cd63a2d4fc040e868b0d45e32cbd056f147f88edc0175b2f",
+            "chunk_id": "120c6edb30df4a50a15bff2b7605655a8dbc3e4415b79b6a951c340d7a78fd1e",
+            "dense_score": 0.370992333
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "1.1",
+            "section_title": "1.1 Scope",
+            "text": "This plan covers continuity of business operations and recovery of the production platform.",
+            "content_hash": "c85dcd15669ba4734c5fef191f7d407bb51cbeaa2b5e9902761c0007363306dc",
+            "chunk_id": "fae71893762340a6def3f4e408d2cc2f94ce34dc34802565d87a28dcd787e70b",
+            "dense_score": 0.360684693
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-VPM-010",
+            "document_title": "Vulnerability and Patch Management Policy",
+            "source_filename": "10_vulnerability_management.md",
+            "document_version": "2.6",
+            "effective_date": "14 December 2026",
+            "document_hash": "9d447ed59686586132a82f545199f864ed3a058f051bb117d30fd56a098813ab",
+            "section_id": "3.2",
+            "section_title": "3.2 Remediation Timelines",
+            "text": "| Severity | Maximum time to remediate |\n|---|---|\n| Critical | 7 calendar days |\n| High | 30 calendar days |\n| Medium | 90 calendar days |\n| Low | 180 calendar days |\n\nTimelines are measured from the date of detection and apply to findings from all sources, including penetration tests.",
+            "content_hash": "82d9a17904515f3078015e7a9b3d397a2a7f788e1830d305133b3432bf6be880",
+            "chunk_id": "8c926f5c8f82d6d9c0104aee2b9e9ed09edbdf958414fec5e4f9b754af0bb4a1",
+            "dense_score": 0.411855698
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "PRV-04",
+      "source_generated_sha256": "a77e89eb9b0453bcc0801f3b81e60943c2b862336d74cf2dab9b688f09cdcd5d",
+      "model": "openai/gpt-oss-120b",
+      "verification_model": "qwen/qwen3.8-27b",
+      "result": {
+        "generated": {
+          "supported_facts": [
+            {
+              "claim": "A data subject request received directly by MeridianCloud concerning Customer Data is forwarded to the relevant customer within 3 business days and is not answered directly.",
+              "chunk_ids": [
+                "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f"
+              ]
+            },
+            {
+              "claim": "MeridianCloud provides reasonable assistance to the customer within 10 business days of the customer's request, using self\u2011service export and deletion tools where possible.",
+              "chunk_ids": [
+                "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f"
+              ]
+            }
+          ],
+          "question_parts": [
+            {
+              "part": "Action taken when an individual contacts MeridianCloud directly about privacy rights over data we control",
+              "supported": true,
+              "chunk_ids": [
+                "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f"
+              ]
+            },
+            {
+              "part": "Timeframe for forwarding the request to the relevant customer",
+              "supported": true,
+              "chunk_ids": [
+                "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f"
+              ]
+            },
+            {
+              "part": "Timeframe for MeridianCloud to provide assistance to the customer after the customer's request",
+              "supported": true,
+              "chunk_ids": [
+                "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f"
+              ]
+            }
+          ],
+          "answer": "When an individual contacts MeridianCloud directly to exercise privacy rights over data that MeridianCloud processes (Customer Data), the request is forwarded to the relevant customer within 3 business days and MeridianCloud does not respond directly. The company then provides reasonable assistance to the customer\u2014such as using self\u2011service export and deletion tools\u2014within 10 business days of the customer's request.",
+          "answerability": "supported",
+          "citations": [
+            {
+              "chunk_id": "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f",
+              "document_id": "MC-PRV-005",
+              "section_id": "4.3",
+              "quote": "A data subject request received directly by MeridianCloud concerning Customer Data is forwarded to the relevant customer within 3 business days and is not answered directly. MeridianCloud provides reasonable assistance to the customer within 10 business days of the customer's request, using self-service export and deletion tools where possible."
+            }
+          ],
+          "missing_information": [],
+          "warnings": [
+            "The evidence refers to \"Customer Data\" and describes MeridianCloud acting as a processor. The question wording \"data we control\" may imply controller responsibilities, which are not covered by the provided evidence."
+          ],
+          "response_value": null
+        },
+        "confidence": {
+          "score": 59,
+          "level": "low",
+          "signals": {
+            "coverage": 1.0,
+            "retrieval_relevance": 0.507675529,
+            "citation_validity": 1.0,
+            "claim_support": 0.0,
+            "completeness": 1.0
+          },
+          "explanation": "Heuristic: 25% coverage, 15% dense relevance, 25% citation validity, 25% separate LLM claim verification, 10% completeness. LLM verification can be wrong.",
+          "needs_review": true
+        },
+        "issues": [
+          "The answer drops the 'where possible' qualifier from the source text regarding self-service export and deletion tools. The evidence states 'using self-service export and deletion tools where possible,' but the answer presents them as a standard method ('such as using self-service export and deletion tools'), slightly overstating the commitment.",
+          "The draft's warning about 'data we control' potentially implying controller responsibilities is noted, but the answer correctly interprets 'we' as the customer (the questioner), making 'data we control' equivalent to 'Customer Data' in the evidence. This is a reasonable interpretation and not an error, but worth noting the ambiguity."
+        ],
+        "verification": {
+          "claims_supported": true,
+          "complete": true,
+          "issues": [
+            "The answer drops the 'where possible' qualifier from the source text regarding self-service export and deletion tools. The evidence states 'using self-service export and deletion tools where possible,' but the answer presents them as a standard method ('such as using self-service export and deletion tools'), slightly overstating the commitment.",
+            "The draft's warning about 'data we control' potentially implying controller responsibilities is noted, but the answer correctly interprets 'we' as the customer (the questioner), making 'data we control' equivalent to 'Customer Data' in the evidence. This is a reasonable interpretation and not an error, but worth noting the ambiguity."
+          ]
+        },
+        "evidence": [
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "1.2",
+            "section_title": "1.2 Responsibilities",
+            "text": "The Data Protection Officer (DPO) oversees privacy compliance, advises on assessments and handles privacy enquiries at privacy@meridiancloud.example. Product teams apply privacy by design.",
+            "content_hash": "20beee8427c7fca35e2a21f9a30f8c818bea8d5e7bd189de74fccb2884b2ded5",
+            "chunk_id": "590436b1dcef4c95f782a262b13fa1b9c5ac2ea65a99b1cf97f1ad3efe8d3831",
+            "dense_score": 0.507675529
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-GEN-001",
+            "document_title": "Company Overview and Service Description",
+            "source_filename": "01_company_overview.md",
+            "document_version": "3.2",
+            "effective_date": "1 March 2026",
+            "document_hash": "797f92e3152c6875db1422ab2597aba9e9d3192816880e5c38327d01713e994e",
+            "section_id": "4.2",
+            "section_title": "4.2 Customer Responsibilities",
+            "text": "Customers are responsible for managing their own users and roles, deciding what data to upload, configuring authentication options for their tenant, and complying with the Acceptable Use Policy.",
+            "content_hash": "9a9792e4ef6836b3743ec042724bf8005fd91fb22a6735ff495ddf1975fcd8b0",
+            "chunk_id": "ea1fd47b9a63f31e9f4db2356499f9714e5c740ad1d11ce684bea7eda36602a2",
+            "dense_score": 0.386390567
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "4.3",
+            "section_title": "4.3 Data Subject Requests as Processor",
+            "text": "A data subject request received directly by MeridianCloud concerning Customer Data is forwarded to the relevant customer within 3 business days and is not answered directly. MeridianCloud provides reasonable assistance to the customer within 10 business days of the customer's request, using self-service export and deletion tools where possible.",
+            "content_hash": "7c3ad9507ed5b07510b8a439af11324a647dbae2978cbeadc038a4c36e3ff542",
+            "chunk_id": "c196122f2974396111c513373ba9f6f1de1a9edeb8460dc7bb7c47c99ecd991f",
+            "dense_score": 0.396330386
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "",
+            "section_title": "Privacy and Data Protection Policy",
+            "text": "| Field | Value |\n|---|---|\n| Document ID | MC-PRV-005 |\n| Document Title | Privacy and Data Protection Policy |\n| Version | 4.1 |\n| Effective Date | 14 December 2026 |\n| Document Owner | Data Protection Officer |\n| Review Frequency | Annual |\n| Classification | Internal |\n\nMeridianCloud Technologies is a fictional company. This document is synthetic.",
+            "content_hash": "d13a5321df110bbaf25a6c8390588c5677692ee8a6150badaa0a177e8c011aee",
+            "chunk_id": "114ae5b89bfe3b587faf6075acda84729d039bd36a6d20bd708ea8d52a8b454f",
+            "dense_score": 0.399659097
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-PRV-005",
+            "document_title": "Privacy and Data Protection Policy",
+            "source_filename": "05_privacy_data_protection.md",
+            "document_version": "4.1",
+            "effective_date": "14 December 2026",
+            "document_hash": "70a396de8370989c3714791c5931fdb953496683e2f60d8d3bd9caf87823b5b1",
+            "section_id": "1.1",
+            "section_title": "1.1 Scope",
+            "text": "This policy applies to personal information processed by MeridianCloud, including under the EU General Data Protection Regulation (GDPR), the UK GDPR and the California Consumer Privacy Act as amended (CCPA/CPRA).",
+            "content_hash": "430593f3e4d2ff8dde09c90ff4e27d6112b163cbccb350d96fb9b538c61d8bbf",
+            "chunk_id": "353a2a3925c994ef85c50af6920481e634c59f280360fcc6f796f4cc28864a1d",
+            "dense_score": 0.44942385
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-DAT-004",
+            "document_title": "Data Classification and Encryption Policy",
+            "source_filename": "04_data_security_encryption.md",
+            "document_version": "3.4",
+            "effective_date": "1 May 2026",
+            "document_hash": "056528d77ee93957a3c6be7487fc8865ff9770de9c80dbe6d00c57602acfe014",
+            "section_id": "5.3",
+            "section_title": "5.3 Support Access",
+            "text": "Support staff may view Customer Data only when the customer grants time-limited access from within the tenant. Such access expires after 72 hours at most and is recorded in the tenant audit log.",
+            "content_hash": "572c7b23cbba96bc4bc6c583bb40cd822b18c4859b4c03c64f8dd9030f7d489c",
+            "chunk_id": "6d083aed6bb8ba9aba053b51756eeea17da185afb9eb12c8cb48b72e43e31c83",
+            "dense_score": 0.449148476
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-BCP-009",
+            "document_title": "Business Continuity and Disaster Recovery Plan",
+            "source_filename": "09_business_continuity_dr.md",
+            "document_version": "3.1",
+            "effective_date": "1 September 2026",
+            "document_hash": "23db4acf22bc7a9e81c3d87adc821af939d07dd52f0250b9c414f137256cc386",
+            "section_id": "5.2",
+            "section_title": "5.2 Continuity Tabletop",
+            "text": "A business continuity tabletop exercise is held annually and covers loss of an office, loss of a key supplier and widespread staff unavailability.",
+            "content_hash": "397f9c789003bb77efadf543e2538f66b3623d79247dd1caff68e1d09cc80ce2",
+            "chunk_id": "b131f4742febb3217156c5b9266bffed192340da968ee1012f9a18372fdb7ca0"
+          },
+          {
+            "kb_id": "public-demo-seed",
+            "document_id": "MC-CMP-012",
+            "document_title": "Compliance and Employee Security Awareness Policy",
+            "source_filename": "12_compliance_awareness.md",
+            "document_version": "3.3",
+            "effective_date": "1 November 2026",
+            "document_hash": "3457aa840007d02f5e65f7acd51d8b7c0cc3c71e75c6cbd10d866f86b4eb8df1",
+            "section_id": "4.1",
+            "section_title": "4.1 General Training",
+            "text": "All personnel complete security and privacy awareness training within 10 business days of joining and annually thereafter.",
+            "content_hash": "d8eb51d32fdff80176806872be51e4d16e6e9148e36c46c172c8e99bce9437a6",
+            "chunk_id": "5a680fc206fe62e1924849b82c736db74592890b8b5eac0c8ed4efb9381d7e19"
+          }
+        ]
+      }
+    }
+  ]
+}
