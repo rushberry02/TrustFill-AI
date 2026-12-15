@@ -4,6 +4,7 @@ import logging
 import secrets
 import httpx
 import streamlit as st
+import pandas as pd
 
 
 def clear_login():
@@ -153,11 +154,38 @@ def show_result(result):
         st.json({'signals':confidence['signals'],'verification':result['verification'],'evidence':result['evidence']})
 
 
+DEMO_STEPS=['1 | Knowledge Base','2 | Questionnaire','3 | Generate','4 | Review','5 | Export']
+
+
+def navigate_demo(index):
+    """Button callback: change the visible stage, never the underlying answers."""
+    st.session_state['demo-workflow']=DEMO_STEPS[index]
+
+
+def answer_status_label(answer):
+    if answer['status']=='processing': return 'Generating'
+    if answer['status']=='error': return 'Generation failed'
+    if answer['status']=='pending' or not answer.get('result'): return 'Not generated'
+    if answer['review_status']=='approved': return 'Approved'
+    if answer['result']['generated']['answerability']=='insufficient_evidence': return 'Insufficient evidence'
+    if answer['status']=='needs_review': return 'Needs review'
+    return 'Ready for review'
+
+
+def status_cell_style(label):
+    colors={'Approved':('#d9f0e5','#145c3c'),'Ready for review':('#dff0f1','#13545f'),
+            'Needs review':('#fff0cd','#704500'),'Insufficient evidence':('#e8e8f7','#4a3e7c'),
+            'Generating':('#dce9fa','#214a80'),'Generation failed':('#fbe2e5','#8e263a'),
+            'Not generated':('#e7ebf0','#445165')}
+    background,foreground=colors[label]
+    return f'background-color:{background};color:{foreground};font-weight:600'
+
+
 def render_demo():
     with st.sidebar:
         st.header('Reviewer demo')
         st.caption('Synthetic data | isolated two-hour session | temporary storage')
-        step=st.radio('Workflow',['1 | Knowledge Base','2 | Questionnaire','3 | Generate','4 | Review','5 | Export'],index=3)
+        step=st.radio('Workflow',DEMO_STEPS,index=3,key='demo-workflow')
         if st.button('Refresh saved progress'): st.rerun()
         if st.button('Leave demo'): clear_login()
     response=request('GET','/workspace')
@@ -165,20 +193,49 @@ def render_demo():
         if st.button('Return to Demo Login'): clear_login()
         st.stop()
     workspace=response.json()
-    st.title('TrustFill AI | MeridianCloud demo')
-    st.caption('Previously generated examples are labelled. Your edits and approvals never change the assessment workspace.')
-    project=st.selectbox('Questionnaire',workspace['projects'],format_func=lambda p:p['filename'],key='demo-project')
+    st.markdown('''<style>
+.tf-dashboard-brand {display:flex;align-items:center;gap:12px;margin:8px 0 14px;
+font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:inherit}
+.tf-dashboard-icon {width:36px;height:40px;flex:none;color:#176b77}
+h1.tf-dashboard-name {font-size:1.4rem;font-weight:750;letter-spacing:-.025em;line-height:1.2;color:inherit;padding:0;margin:0}
+.tf-dashboard-subtitle {font-size:.8rem;opacity:.75;margin-top:4px}
+main:has(.tf-dashboard-brand) .stButton>button[kind="primary"] {background:#176b77;border-color:#176b77;color:#fff}
+main:has(.tf-dashboard-brand) .stButton>button[kind="primary"]:hover {background:#115963;border-color:#115963;color:#fff}
+.st-key-demo-overview [data-testid="stHorizontalBlock"] {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.st-key-demo-overview [data-testid="stColumn"] {width:100%;min-width:0}
+.st-key-demo-overview [data-testid="stMetric"] {border:1px solid color-mix(in srgb,currentColor 15%,transparent);
+background:color-mix(in srgb,currentColor 3%,transparent);border-radius:10px;padding:12px 16px}
+.st-key-demo-overview [data-testid="stMetricValue"] {font-size:1.8rem}
+@media(max-width:600px) {
+ .st-key-demo-overview [data-testid="stHorizontalBlock"] {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .st-key-demo-overview [data-testid="stMetricValue"] {font-size:1.55rem}
+ .tf-dashboard-subtitle {font-size:.73rem}
+}
+</style>
+<div class="tf-dashboard-brand">
+<svg class="tf-dashboard-icon" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+<path d="M20 3L35 9V21C35 30 29 36 20 41C11 36 5 30 5 21V9L20 3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M12 21L18 27L28 16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg><div><h1 class="tf-dashboard-name">TrustFill AI</h1>
+<div class="tf-dashboard-subtitle">Enterprise Questionnaire Intelligence</div></div></div>
+''',unsafe_allow_html=True)
+    st.caption('MeridianCloud synthetic reviewer workspace. Your edits and approvals stay in your session.')
+    project=st.selectbox('Questionnaire',workspace['projects'],
+        format_func=lambda p:'Quick Demo \u2014 3 Questions' if p['question_count']==3 else 'Full Security Questionnaire \u2014 60 Questions',key='demo-project')
+    st.caption('Seven curated workbook examples are preloaded; the quick demo contains three of them. The separate 50/60 offline evaluation is not loaded into this workspace.')
     pid=project['id']; response=request('GET',f'/projects/{pid}/answers')
     if response is None: st.stop()
     answers=response.json(); running=any(a['status']=='processing' for a in answers)
     saved=sum(bool(a.get('result')) and a['status'] not in {'pending','processing','error'} for a in answers)
     failed=sum(a['status']=='error' for a in answers); approved=sum(a['review_status']=='approved' for a in answers)
-    cols=st.columns(4)
-    for column,label,value in zip(cols,['Questions','Saved drafts','Failed attempts','Approved'],[len(answers),saved,failed,approved]): column.metric(label,value)
+    with st.container(key='demo-overview'):
+        cols=st.columns(4)
+        for column,label,value in zip(cols,['Questions','Saved drafts','Failed attempts','Approved'],[len(answers),saved,failed,approved]): column.metric(label,value)
     if running: st.info('A controlled live attempt is running. Refresh saved progress to see its result; free-provider pacing can take several minutes.')
     if step.startswith('1'):
         st.header('Preloaded knowledge base')
         st.write('Twelve original fictional MeridianCloud policy documents. The demo does not accept arbitrary public uploads.')
+        st.button('Continue to Questionnaire',type='primary',on_click=navigate_demo,args=(1,),use_container_width=True)
         chunks=workspace['knowledge_base']['chunks']
         for name in sorted({c['source_filename'] for c in chunks}):
             with st.expander(name):
@@ -186,26 +243,47 @@ def render_demo():
                     if c['source_filename']==name:
                         st.markdown('**'+c['section_title']+'**'); st.text(c['text'])
     elif step.startswith('2'):
-        st.header('Choose a review path')
-        st.write('The quick-review CSV has three prepared examples: a supported answer, a documented negative and an insufficient-evidence answer. Approve them explicitly to try a final approved download. The original 60-question workbook has seven curated cached examples; its other questions are visibly not generated.')
-        st.dataframe([{'ID':a['question_data']['question_id'],'Question':a['question_data']['question'],
-                       'State':a['status'],'Origin':a['demo_origin'].replace('_',' ')} for a in answers],use_container_width=True,hide_index=True)
+        st.header('Questionnaire overview')
+        st.write('Review three prepared examples in the quick demo, or explore seven curated examples in the full workbook. Other workbook questions have no prepared draft.')
+        st.button('Start Reviewing Answers',type='primary',on_click=navigate_demo,args=(3,),use_container_width=True)
+        st.caption('Inspect the evidence, save any edits, then explicitly approve each answer.')
+        origins={'previously_generated':'Prepared AI example','live_generated':'New live answer',
+                 'live_failed':'Live attempt failed','not_generated':'Not generated'}
+        rows=pd.DataFrame([{'ID':a['question_data']['question_id'],'Status':answer_status_label(a),
+                            'Question':a['question_data']['question'],
+                            'Source':origins.get(a['demo_origin'],'Not generated')} for a in answers])
+        st.dataframe(rows.style.map(status_cell_style,subset=['Status']),use_container_width=True,hide_index=True,
+            column_config={'Status':st.column_config.TextColumn(width='medium'),
+                           'Question':st.column_config.TextColumn(width='large')})
+        st.button('View Generation Availability',on_click=navigate_demo,args=(2,),use_container_width=True)
     elif step.startswith('3'):
-        st.header('Controlled live generation')
-        info=workspace['live']; st.write(info['limits'])
-        st.info('Saved examples, review and exports work even when live generation is disabled or provider capacity is unavailable.')
-        if not info['allowed']:
-            if info['provider_paused']: st.warning('A provider limit was encountered. Live demo is paused; restore/use saved examples.')
-            elif info['session_attempt_used']: st.caption('This session has already used its one live attempt.')
-            elif not info['enabled'] or not info['configured']: st.caption('Live generation is not enabled on this instance.')
-            else: st.caption('The daily demo allowance has been used.')
-        candidates=[a for a in answers if a.get('demo_live_allowed')]
-        chosen=st.selectbox('Prepared question for the live attempt',candidates,format_func=lambda a:a['question_data']['question_id']+' | '+a['question_data']['question'])
-        st.caption('This re-runs the unchanged answering pipeline. Earlier edits and approvals are invalidated and retained in the audit history. Failed attempts count toward the limit.')
-        if st.button('Generate one answer live',type='primary',disabled=not info['allowed'] or running):
-            if request('POST',f"/answers/{chosen['id']}/generate") is not None: st.success('Live attempt scheduled. Use Refresh saved progress.'); st.rerun()
+        info=workspace['live']
+        if not info['enabled']:
+            st.header('Prepared AI answers are available')
+            st.info('Live generation is currently disabled. Provider rate limits prevent a reliable live demonstration.')
+            st.write('Continue with the previously generated examples: three in Quick Demo, or seven in the full workbook. Inspect citations, edit responses and approve answers before export.')
+            st.caption('These are curated saved AI drafts, not newly generated answers or the separate 50/60 offline evaluation results.')
+        else:
+            st.header('Controlled live generation')
+            st.write(info['limits'])
+            st.info('Saved examples, review and exports work even when live generation is disabled or provider capacity is unavailable.')
+            if not info['allowed']:
+                if info['provider_paused']: st.warning('A provider limit was encountered. Live demo is paused; restore/use saved examples.')
+                elif info['session_attempt_used']: st.caption('This session has already used its one live attempt.')
+                elif not info['enabled'] or not info['configured']: st.caption('Live generation is not enabled on this instance.')
+                else: st.caption('The daily demo allowance has been used.')
+            candidates=[a for a in answers if a.get('demo_live_allowed')]
+            chosen=st.selectbox('Prepared question for the live attempt',candidates,format_func=lambda a:a['question_data']['question_id']+' | '+a['question_data']['question'])
+            st.caption('This re-runs the unchanged answering pipeline. Earlier edits and approvals are invalidated and retained in the audit history. Failed attempts count toward the limit.')
+            if st.button('Generate one answer live',type='primary',disabled=not info['allowed'] or running):
+                if request('POST',f"/answers/{chosen['id']}/generate") is not None: st.success('Live attempt scheduled. Use Refresh saved progress.'); st.rerun()
+        st.button('Continue to Review Answers',type='primary' if not info['enabled'] else 'secondary',
+                  on_click=navigate_demo,args=(3,),use_container_width=True)
+        st.button('Back to Questionnaire',on_click=navigate_demo,args=(1,),use_container_width=True)
     elif step.startswith('4'):
         st.header('Review evidence and make a decision')
+        st.caption('Save edits and approve answers before exporting. Unapproved questionnaires can be downloaded as labelled drafts.')
+        st.button('Continue to Export',on_click=navigate_demo,args=(4,),use_container_width=True)
         state=st.selectbox('Filter',['Prepared or generated','All questions','Low-confidence / incomplete','Needs review','Approved','Failed','Not generated'])
         visible=[a for a in answers if state=='All questions' or
                  (state=='Prepared or generated' and (a.get('result') or a['status']=='error')) or
@@ -261,3 +339,4 @@ def render_demo():
             response=request('GET',f'/projects/{pid}/export',params={'draft':str(draft).lower(),'format':extension})
             if response is not None: st.download_button('Download draft' if draft else 'Download approved selection',response.content,file_name=f'trustfill-demo-{"draft" if draft else "approved"}.{extension}')
         st.caption('Session storage is temporary and expires. Download your work before leaving. Drafts are not final approved submissions.')
+        st.button('Back to Review Answers',on_click=navigate_demo,args=(3,),use_container_width=True)
