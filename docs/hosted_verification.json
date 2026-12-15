@@ -1,0 +1,19 @@
+{
+  "verified_utc": "2026-12-15T11:27:44.590630+00:00",
+  "url": "https://trustfill-ai.streamlit.app/",
+  "browser": "Microsoft Edge; owner session plus fresh InPrivate reviewer",
+  "approved_csv_rows": 3,
+  "original_xlsx_questions": 60,
+  "unrelated_xlsx_cells_preserved": 295,
+  "unrelated_csv_values_preserved": 240,
+  "xlsx_styles_and_structure_preserved": true,
+  "draft_labels_verified": true,
+  "edited_answer_in_approved_csv": true,
+  "fresh_session_zero_approvals_and_original_answer": true,
+  "provider_generation_disabled": true,
+  "download_sha256": {
+    "trustfill-demo-approved.csv": "033dbca7fc8e1884cbe44af3c7c388aa4d7e21c09d80d2f08d055b80289325ac",
+    "trustfill-demo-draft.xlsx": "cf2ef0996d4a3abd9dc19b169a94b9700f90d60e0d0c99d3a8ab3e03cf19a2b5",
+    "trustfill-demo-draft.csv": "44d5ac86aa31e0e9bb3ca2415abd159dfa8caad7f7b11fc3cb17ce4ae583426b"
+  }
+}

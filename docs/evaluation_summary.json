@@ -31,7 +31,19 @@
         "abstention_recall_including_failures": 0.8571428571428571,
         "citation_provenance_validity": 0.9493670886075949,
         "average_latency_seconds": 170.05192500000194,
-        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions.",
+        "semantic_metrics": {
+          "reviewed_count": 36,
+          "reviewer_types": [
+            "Codex-assisted rubric review (implementation assistant; not independent human)"
+          ],
+          "answer_correctness": 0.5,
+          "correct_reviewed_over_all_expected": 0.45,
+          "required_fact_coverage": 0.6944444444444444,
+          "citation_semantic_support": 0.9620253164556962,
+          "unsupported_claim_rate": 0.03773584905660377,
+          "fabricated_certification_count": 0
+        }
       }
     },
     "held_out": {
@@ -50,19 +62,31 @@
       },
       "answers": {
         "expected_questions": 20,
-        "completed": 10,
-        "provider_or_missing_errors": 10,
-        "provider_or_missing_error_rate": 0.5,
-        "terminal_errors": 6,
-        "unfinished_or_missing": 4,
-        "provider_http_error_count": 6,
-        "processing_error_rate_over_expected": 0.3,
-        "processing_error_rate_over_finished_attempts": 0.375,
+        "completed": 12,
+        "provider_or_missing_errors": 8,
+        "provider_or_missing_error_rate": 0.4,
+        "terminal_errors": 7,
+        "unfinished_or_missing": 1,
+        "provider_http_error_count": 7,
+        "processing_error_rate_over_expected": 0.35,
+        "processing_error_rate_over_finished_attempts": 0.3684210526315789,
         "abstention_precision": 0.0,
         "abstention_recall_including_failures": 0.0,
         "citation_provenance_validity": 1.0,
-        "average_latency_seconds": 150.83200000000215,
-        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+        "average_latency_seconds": 152.31568421052899,
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions.",
+        "semantic_metrics": {
+          "reviewed_count": 12,
+          "reviewer_types": [
+            "Codex-assisted rubric review (implementation assistant; not independent human)"
+          ],
+          "answer_correctness": 0.08333333333333333,
+          "correct_reviewed_over_all_expected": 0.05,
+          "required_fact_coverage": 0.6046511627906976,
+          "citation_semantic_support": 0.8928571428571429,
+          "unsupported_claim_rate": 0.07142857142857142,
+          "fabricated_certification_count": 0
+        }
       }
     },
     "overall": {
@@ -81,19 +105,31 @@
       },
       "answers": {
         "expected_questions": 60,
-        "completed": 46,
-        "provider_or_missing_errors": 14,
-        "provider_or_missing_error_rate": 0.23333333333333334,
-        "terminal_errors": 10,
-        "unfinished_or_missing": 4,
-        "provider_http_error_count": 9,
-        "processing_error_rate_over_expected": 0.16666666666666666,
-        "processing_error_rate_over_finished_attempts": 0.17857142857142858,
+        "completed": 48,
+        "provider_or_missing_errors": 12,
+        "provider_or_missing_error_rate": 0.2,
+        "terminal_errors": 11,
+        "unfinished_or_missing": 1,
+        "provider_http_error_count": 10,
+        "processing_error_rate_over_expected": 0.18333333333333332,
+        "processing_error_rate_over_finished_attempts": 0.1864406779661017,
         "abstention_precision": 0.8571428571428571,
         "abstention_recall_including_failures": 0.6,
-        "citation_provenance_validity": 0.9615384615384616,
-        "average_latency_seconds": 164.56051785714484,
-        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+        "citation_provenance_validity": 0.9626168224299065,
+        "average_latency_seconds": 164.3402542372903,
+        "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions.",
+        "semantic_metrics": {
+          "reviewed_count": 48,
+          "reviewer_types": [
+            "Codex-assisted rubric review (implementation assistant; not independent human)"
+          ],
+          "answer_correctness": 0.3958333333333333,
+          "correct_reviewed_over_all_expected": 0.31666666666666665,
+          "required_fact_coverage": 0.6688741721854304,
+          "citation_semantic_support": 0.9439252336448598,
+          "unsupported_claim_rate": 0.0472972972972973,
+          "fabricated_certification_count": 0
+        }
       }
     }
   }

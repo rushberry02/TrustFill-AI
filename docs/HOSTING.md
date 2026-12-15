@@ -1,5 +1,7 @@
 # Hosting and operation
 
+Verified deployment: **https://trustfill-ai.streamlit.app/** (15 December 2026). Source: `rushberry02/TrustFill-AI`, branch `main`, entry `hosting/entry.py`, Python 3.12. Public prepared-answer review is enabled; live generation is disabled. Model IDs and index name are stored in the platform configuration. Provider keys are not required or installed for this cached deployment. No billing changes were made.
+
 ## Recommended free deployment: Streamlit Community Cloud
 
 Use the public GitHub repository after it is published. Deploy the existing Streamlit/FastAPI architecture as one app; no new framework or Docker is required.

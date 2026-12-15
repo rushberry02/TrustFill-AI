@@ -6,7 +6,7 @@ Assessment A20, Rishabh iTech Internship Program 2026. Deadline: **17 December 2
 
 TrustFill AI is a human-supervised enterprise AI prototype. It helps sales engineering, security, compliance and procurement teams answer repetitive Excel/CSV questionnaires from their organization's policy documents. A person checks sources, edits drafts and explicitly approves answers before a final export. It is not a production-certified compliance system.
 
-**Live demo:** deployment pending verification. No public application URL is claimed yet. See [release status](docs/RELEASE_STATUS.md) and [deployment instructions](docs/HOSTING.md).
+**Live demo: [trustfill-ai.streamlit.app](https://trustfill-ai.streamlit.app/)** — verified on 15 December 2026, including fresh InPrivate access, Demo Login, editing, explicit approval, citations, and XLSX/CSV downloads. Live provider generation is disabled; prepared review works without API keys. See [release status](docs/RELEASE_STATUS.md).
 
 ## Try it
 
@@ -121,9 +121,9 @@ Retrieval results are expected-section recall@10. **Retrieval recall is not answ
 | Held-out | 20 | 78.75% | 79.58% | 84.17% |
 | Overall | 59 | 68.88% | 78.43% | 81.91% |
 
-Partial answer review covers **46/60 drafts**: 36/40 development and 10/20 held-out. Coverage is 76.67%. Citation provenance validity is 96.15%, citation semantic support 95.19%, required-fact coverage 68.49%, and strict full-rubric correctness **19/46 = 41.30%**. The correct-reviewed fraction across all 60 questions is **31.67%**. Unsupported claims are **6/143 = 4.20%**; zero fabricated certifications were found among reviewed outputs. Mean latest per-question processing time was 164.56 seconds, including pacing, retries and host waits.
+Partial answer review covers **48/60 drafts**: 36/40 development and 12/20 held-out. Coverage is 80.00%. Citation provenance validity is 96.26%, citation semantic support 94.39%, required-fact coverage 66.89%, and strict full-rubric correctness **19/48 = 39.58%**. The correct-reviewed fraction across all 60 questions is **31.67%**. Unsupported claims are **7/148 = 4.73%**; zero fabricated certifications were found among reviewed outputs. Mean latest per-question processing time was 164.34 seconds, including pacing, retries and host waits.
 
-These are **Codex-assisted implementation-assistant evaluations, not independent human validation**. Annotations are bound to generated-answer hashes. Abstention results are six correct abstentions and one false abstention: precision 85.71%, recall across all ten expected unanswerable questions 60%. All ten checks have not passed. Four unattempted questions and ten provider errors remain; eight involve an unresolved Qwen 1,000 versus 8,000 TPM discrepancy. No models or billing were changed to bypass it. See [methodology and limitations](docs/PUBLIC_EVALUATION.md) and safe split summaries in `docs/evaluation_summary.json`.
+These are **Codex-assisted implementation-assistant evaluations, not independent human validation**. Annotations are bound to generated-answer hashes. Abstention results are six correct abstentions and one false abstention: precision 85.71%, recall across all ten expected unanswerable questions 60%. All ten checks have not passed. One unattempted question and eleven provider errors remain; nine involve an unresolved Qwen 1,000 versus 8,000 TPM discrepancy. No models or billing were changed to bypass it. See [methodology and limitations](docs/PUBLIC_EVALUATION.md) and safe split summaries in `docs/evaluation_summary.json`.
 
 ## Testing and safeguards
 
@@ -135,7 +135,7 @@ python -m pip check
 
 The current local suite has **50 passing tests**, including demo login, session isolation, explicit approval, export gates, regeneration invalidation, audit preservation and provider outages. Providers are mocked in automated tests; those tests do not establish live answer accuracy. The public tests use synthetic fixtures and supplied public documents, without private answer keys. Full benchmark reproduction requires separately authorized private evaluation inputs.
 
-Original-template validation preserved 295/295 unrelated XLSX cells and 240/240 unrelated CSV values. Actual browser checks and external deployment verification are reported in [release status](docs/RELEASE_STATUS.md), with unverified items labelled.
+Original-template validation preserved 295/295 unrelated XLSX cells and 240/240 unrelated CSV values. Actual hosted browser checks passed: three explicitly approved quick-review CSV rows, full 60-question XLSX/CSV drafts, source quotations, edited-answer audit and clean InPrivate session isolation. Browser-downloaded files preserved 295 unrelated XLSX cells and 240 unrelated CSV values, including workbook styles and structure. Deployment verification is reported in [release status](docs/RELEASE_STATUS.md), with unverified items labelled.
 
 Secrets stay server-side. Owner checks isolate demo sessions; no assessment answers are preapproved. Drafts and final approved exports are distinct. Spreadsheet-formula defenses, file size limits, citation checks, source version warnings and audit history reduce accidental misuse. They do not provide production security certification. The frozen pipeline fingerprint is `51aa800d688230212f9b0a34ad165193851a8c5a7a414da981a8b42acd253da2`.
 

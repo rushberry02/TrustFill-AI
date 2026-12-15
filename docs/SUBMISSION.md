@@ -9,7 +9,7 @@ TrustFill AI is a human-supervised enterprise AI prototype for assessment A20. T
 | Excel/CSV questionnaire upload | Implemented and tested | Private workspace parser and upload API; both original 60-question templates parsed. |
 | Knowledge-base document upload | Implemented and tested | Private authenticated MD/TXT/text-PDF ingestion. Public demo uses preloaded synthetic documents. |
 | Evidence retrieval per question | Implemented and tested | BM25, Pinecone dense search and reciprocal-rank fusion; measured retrieval recall below. |
-| Draft answer generation | Implemented but partially verified | 46/60 saved assessment drafts; provider failures and pending questions remain. |
+| Draft answer generation | Implemented but partially verified | 48/60 saved assessment drafts; provider failures and pending questions remain. |
 | Source citations | Implemented and tested | Source IDs, section IDs and quotations visible; citation validity is imperfect in measured outputs. |
 | Confidence scores | Implemented and tested | Heuristic scores and routing signals; these are not calibrated probabilities. |
 | Low-confidence review queue | Implemented and tested | Confidence routing, private review filtering and public low-confidence/incomplete filter. |
@@ -17,7 +17,7 @@ TrustFill AI is a human-supervised enterprise AI prototype for assessment A20. T
 | Original-format export | Implemented and tested | XLSX/CSV exports, final approval gate and labelled drafts. 295/295 unrelated XLSX cells and 240/240 unrelated CSV values preserved in the original template checks. |
 | Sixty-question sample | Implemented and tested | Original XLSX and CSV represent the same 60 questions, not 120 independent questions. |
 | Ten intentionally unanswerable questions | Implemented but partially verified | All ten are in the supplied dataset. Six correct abstentions and one false abstention observed; recall across ten is 60%. All ten checks have not passed. |
-| Prevent invented certifications/unsupported claims | Implemented but partially verified | Evidence-constrained prompts, structured checks and human approval. Zero fabricated certifications among 46 reviewed drafts; unsupported claims still occurred. |
+| Prevent invented certifications/unsupported claims | Implemented but partially verified | Evidence-constrained prompts, structured checks and human approval. Zero fabricated certifications among 48 reviewed drafts; unsupported claims still occurred. |
 
 ## Bonus requirements
 
