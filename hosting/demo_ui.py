@@ -33,37 +33,101 @@ def access_gate():
     mode=st.session_state.get('workspace_mode')
     if mode=='private' and st.session_state.get('authenticated'): return mode
     if mode=='demo' and st.session_state.get('demo_token'): return mode
-    st.title('TrustFill AI')
-    st.subheader('Draft security questionnaire answers. Review the evidence. Stay in control.')
-    st.write('TrustFill uses company policies to draft Excel and CSV responses with source quotations and confidence signals. A person reviews and approves every final answer.')
-    left,right=st.columns([1,1])
-    with left:
-        st.markdown('### Try the synthetic workspace')
-        st.write('No account or password required. Your edits and approvals are isolated from other reviewers.')
+    with st.container(key='trustfill-landing'):
+        st.markdown('''<style>
+.st-key-trustfill-landing {max-width:1100px;margin:0 auto;padding:32px 36px;background:#f7f9fc;
+color:#16324f;border:1px solid #dde6ec;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.st-key-trustfill-landing .tf-brand {display:flex;align-items:center;gap:12px;margin-bottom:38px}
+.st-key-trustfill-landing .tf-icon {width:44px;height:44px;flex:none;color:#176b77}
+.st-key-trustfill-landing .tf-name {font-size:1.4rem;font-weight:750;line-height:1.2;letter-spacing:-.025em}
+.st-key-trustfill-landing .tf-subtitle {color:#526578;font-size:.82rem;margin-top:4px}
+.st-key-trustfill-landing h1.tf-headline {color:#16324f;font-size:clamp(2.15rem,4.5vw,3.55rem);font-weight:750;
+line-height:1.12;letter-spacing:-.045em;max-width:800px;padding:0;margin:0 0 18px}
+.st-key-trustfill-landing .tf-description {color:#526578;font-size:1.06rem;line-height:1.65;max-width:690px;margin:0 0 16px}
+.st-key-trustfill-landing .tf-cta-note {color:#526578;font-size:.85rem;margin:0 0 8px}
+.st-key-trustfill-landing .stButton>button {min-height:48px;min-width:190px;max-width:240px;width:100%;background:#176b77;color:#fff;
+border:1px solid #176b77;border-radius:8px;font-weight:650}
+.st-key-trustfill-landing .stButton>button:hover {background:#115963;border-color:#115963;color:#fff}
+.st-key-trustfill-landing .stButton>button:focus-visible {outline:3px solid #8ec9ce;outline-offset:3px}
+.st-key-trustfill-landing .tf-demo-note {border-left:3px solid #176b77;background:#eaf2f4;padding:12px 16px;
+margin:12px 0 28px;color:#36536a;font-size:.85rem;line-height:1.55;border-radius:0 6px 6px 0}
+.st-key-trustfill-landing .tf-demo-note strong {color:#16324f}
+.st-key-trustfill-landing .tf-features {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0 0 28px}
+.st-key-trustfill-landing .tf-card {background:#fff;border:1px solid #dde6ec;border-radius:10px;padding:20px}
+.st-key-trustfill-landing .tf-card h2 {color:#16324f;font-size:1rem;font-weight:700;line-height:1.35;margin:0 0 9px;padding:0}
+.st-key-trustfill-landing .tf-card p {color:#526578;font-size:.88rem;line-height:1.6;margin:0}
+.st-key-trustfill-landing .tf-section-label {color:#526578;font-size:.74rem;font-weight:650;letter-spacing:.075em;
+text-transform:uppercase;margin:0 0 12px}
+.st-key-trustfill-landing .tf-flow {display:flex;flex-wrap:wrap;gap:14px;list-style:none;padding:0;margin:0 0 28px;
+color:#16324f;font-size:.96rem;font-weight:600}
+.st-key-trustfill-landing .tf-flow li {display:flex;align-items:center;gap:14px;padding:0;margin:0}
+.st-key-trustfill-landing .tf-flow li+li::before {content:"\\2192";color:#176b77;font-weight:400}
+.st-key-trustfill-landing .tf-stats {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #dde6ec;
+border-bottom:1px solid #dde6ec;padding:20px 0;margin-bottom:20px;gap:12px}
+.st-key-trustfill-landing .tf-stat strong {display:block;color:#16324f;font-size:1.65rem;line-height:1.2;letter-spacing:-.03em}
+.st-key-trustfill-landing .tf-stat span {display:block;color:#526578;font-size:.82rem;margin-top:5px}
+.st-key-trustfill-landing .tf-footer {color:#526578;font-size:.77rem;line-height:1.6;margin:0}
+.st-key-trustfill-landing [data-testid="stExpander"] {background:#fff;color:#16324f}
+@media(max-width:700px) {
+ .st-key-trustfill-landing {padding:24px 20px;border-radius:12px}
+ .st-key-trustfill-landing .tf-brand {margin-bottom:28px;gap:10px}
+ .st-key-trustfill-landing .tf-name {font-size:1.25rem}
+ .st-key-trustfill-landing .tf-subtitle {font-size:.74rem}
+ .st-key-trustfill-landing .tf-description {font-size:.96rem}
+ .st-key-trustfill-landing .tf-features {grid-template-columns:1fr;gap:10px;margin-bottom:24px}
+ .st-key-trustfill-landing .tf-card {padding:16px 18px}
+ .st-key-trustfill-landing .tf-flow,.st-key-trustfill-landing .tf-flow li {gap:7px;font-size:.76rem}
+ .st-key-trustfill-landing .tf-stat strong {font-size:1.4rem}
+ .st-key-trustfill-landing .tf-stat span {font-size:.72rem}
+ .st-key-trustfill-landing .stButton>button {width:100%;max-width:none}
+}
+</style>
+<div class="tf-brand">
+<svg class="tf-icon" viewBox="0 0 40 44" fill="none" aria-hidden="true" focusable="false">
+<path d="M20 3L35 9V21C35 30 29 36 20 41C11 36 5 30 5 21V9L20 3Z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path d="M12 21L18 27L28 16" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div><div class="tf-name">TrustFill AI</div><div class="tf-subtitle">Enterprise Questionnaire Intelligence</div></div>
+</div>
+<h1 class="tf-headline">Security questionnaires, simplified.</h1>
+<p class="tf-description">Turn company policies into evidence-grounded drafts for RFPs and security questionnaires.
+Inspect citations, review every answer, and export to Excel or CSV.</p>
+<p class="tf-cta-note">Explore the synthetic MeridianCloud workspace. No account required.</p>
+''',unsafe_allow_html=True)
         if st.button('Demo Login',type='primary',use_container_width=True):
             response=request('POST','/sessions')
             if response is not None:
                 st.session_state['demo_token']=response.json()['token']
                 st.session_state['workspace_mode']='demo'
                 st.rerun()
-        st.caption('MeridianCloud is fictional. Cached, source-checked examples work without Groq. No assessment answer is automatically approved.')
-    with right:
-        st.markdown('### A two-minute walkthrough')
-        st.markdown('1. Open **Demo Login**.\n2. Review a prepared answer and its citations.\n3. Edit or approve the three quick-review answers.\n4. Download a labelled draft or an approved selection.')
-        st.caption('Full workflow: Knowledge Base -> Questionnaire -> Generate -> Review -> Export. The original 60-question workbook is also available.')
-    with st.expander('Private workspace sign-in'):
+        live_enabled=os.getenv('DEMO_LIVE_ENABLED','false').lower()=='true'
+        live_message=('Live generation is currently disabled.' if not live_enabled else
+                      'Live generation is limited and depends on provider availability.')
+        st.markdown('''<div class="tf-demo-note"><strong>Prepared-answer demo.</strong> This hosted demo uses previously generated answers from fictional MeridianCloud policies. '''+live_message+''' Your edits and approvals are isolated from other reviewers.</div>
+<div class="tf-features">
+<section class="tf-card"><h2>Evidence-grounded AI</h2><p>Trace draft answers to policy sections and source quotations, with confidence signals and missing information visible.</p></section>
+<section class="tf-card"><h2>Human oversight</h2><p>Inspect citations, edit responses and explicitly approve answers. Every final decision stays with the reviewer.</p></section>
+<section class="tf-card"><h2>Seamless export</h2><p>Download Excel or CSV questionnaires, with clearly labelled drafts and approval-gated final exports.</p></section>
+</div>
+<p class="tf-section-label">From policy to reviewed response</p>
+<ol class="tf-flow" aria-label="Questionnaire workflow"><li>Upload</li><li>Retrieve</li><li>Draft</li><li>Review</li><li>Export</li></ol>
+<div class="tf-stats" aria-label="Project statistics">
+<div class="tf-stat"><strong>60</strong><span>sample questions</span></div>
+<div class="tf-stat"><strong>12</strong><span>policy documents</span></div>
+<div class="tf-stat"><strong>50</strong><span>passing tests</span></div>
+</div>
+<p class="tf-footer">Human-supervised enterprise AI prototype. Prepared examples were checked by the implementation assistant, not an independent human evaluator. Source quotations and confidence scores do not guarantee correctness. No answer is automatically approved.</p>
+''',unsafe_allow_html=True)
         password=os.getenv('UI_ACCESS_PASSWORD','')
         if len(password)>=24:
-            with st.form('private-sign-in'):
-                entered=st.text_input('Workspace password',type='password')
-                submit=st.form_submit_button('Sign in to private workspace')
-            if submit:
-                if secrets.compare_digest(entered,password):
-                    st.session_state.update(authenticated=True,workspace_mode='private'); st.rerun()
-                else: st.error('Incorrect workspace password.')
-        else:
-            st.info('Private sign-in is not enabled on this instance. Demo Login remains available.')
-    st.caption('Human-supervised enterprise AI prototype | source quotations do not prove every claim | confidence is not a probability.')
+            with st.expander('Private workspace sign-in'):
+                with st.form('private-sign-in'):
+                    entered=st.text_input('Workspace password',type='password')
+                    submit=st.form_submit_button('Sign in to private workspace')
+                if submit:
+                    if secrets.compare_digest(entered,password):
+                        st.session_state.update(authenticated=True,workspace_mode='private'); st.rerun()
+                    else: st.error('Incorrect workspace password.')
     st.stop()
 
 
