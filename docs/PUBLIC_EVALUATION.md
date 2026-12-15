@@ -14,18 +14,18 @@ The development ranking report predates later confidence/export/operational chan
 
 ## Partial answer quality
 
-48/60 completed drafts: 36/40 development, 12/20 held-out. Eleven saved provider errors and one unattempted question remain. Processing coverage is 80.00%.
+50/60 completed drafts: 37/40 development, 13/20 held-out. Ten Qwen verification errors remain; no question is unattempted. Processing coverage is 83.33%.
 
 | Measure | Observed result |
 |---|---:|
-| Citation provenance validity | 96.26% |
-| Citation semantic support | 94.39% |
-| Required-fact coverage | 66.89% |
-| Strict full-rubric correctness | 19/48 = 39.58% |
-| Correct-reviewed fraction across all questions | 19/60 = 31.67% |
-| Unsupported-claim rate | 7/148 = 4.73% |
+| Citation provenance validity | 96.36% |
+| Citation semantic support | 93.64% |
+| Required-fact coverage | 68.35% |
+| Strict full-rubric correctness | 20/50 = 40.00% |
+| Correct-reviewed fraction across all questions | 20/60 = 33.33% |
+| Unsupported-claim rate | 8/156 = 5.13% |
 | Fabricated certifications | Zero among reviewed outputs |
-| Mean latest per-question processing time | 164.34 seconds |
+| Mean latest per-question processing time | 162.20 seconds |
 
 Latency includes pacing, retries and host waits. It is not isolated model inference time. Counts are partial; missing outputs are not scored as successful answers.
 
@@ -37,4 +37,16 @@ Six correct abstentions, one false abstention: precision 85.71%, recall across a
 
 Reviewed weaknesses include missing scope/time qualifiers, inferred support beyond the cited passage, a false abstention despite available evidence, invalid ellipsized quotations and hyphen normalization mismatches. Numeric validation can misinterpret evidence-label digits. Confidence is heuristic and uncalibrated: a high score does not prove correctness. These limitations remain visible; the frozen pipeline was not modified to improve held-out scores.
 
-The bounded continuation completed two held-out drafts, then stopped on a ninth Qwen verifier failure. One unattempted question, one transient protocol failure and one daily-quota failure remain eligible only after provider capacity is established. The original eight known Qwen verifier failures were not replayed: provider errors reported a 1,000 TPM limit while account headers and the user-inspected dashboard showed 8,000 TPM. This diagnostic discrepancy remains unresolved. No billing or model changes are used to bypass it.
+The run is concluded at 50/60 saved drafts, with all sixty questions attempted. The final continuation saved two new drafts and stopped when TPR-02 verification rejected 1,206 tokens against a reported 1,000-TPM limit despite 8,000-TPM response headers. The nine known failures were not replayed. Ten Qwen verification errors remain; no further calls or retries are scheduled. See [provider diagnostics](PROVIDER_LIMITS.md).
+
+## Final split answer metrics
+
+All reviewed drafts are hash-bound implementation-assistant evaluations. Completeness below means required-fact coverage, including required qualifiers.
+
+| Split | Saved / expected | Strict correctness among reviewed | Required-fact completeness | Semantic citation support | Unsupported claims |
+|---|---:|---:|---:|---:|---:|
+| Development | 37/40 | 19/37 = 51.35% | 79/112 = 70.54% | 77/80 = 96.25% | 4/110 = 3.64% |
+| Held-out | 13/20 | 1/13 = 7.69% | 29/46 = 63.04% | 26/30 = 86.67% | 4/46 = 8.70% |
+| Overall | 50/60 | 20/50 = 40.00% | 108/158 = 68.35% | 103/110 = 93.64% | 8/156 = 5.13% |
+
+The two latest outputs were reviewed against the unchanged fact-level rubric. One covered all four required facts with a valid quotation and no unsupported claims; the other covered its three required facts but introduced an unsupported applicability inference, so it was not counted fully correct. No answer was edited or automatically approved to improve evaluation scores.

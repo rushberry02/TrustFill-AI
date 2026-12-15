@@ -15,6 +15,6 @@ Last local verification: 15 December 2026 (IST).
 - Hosted provider behavior: generation button disabled with a clear message; prepared examples remain available. Provider keys are not installed in this cached deployment.
 - Billing: unchanged. Cloud build completed in approximately two minutes for this observed first deployment; future cold starts can vary.
 - Actual download hashes and verification scope: `docs/hosted_verification.json`. Mobile viewport and full live generation on the host remain unverified.
-- Provider validation: partial at 48/60 (36 development, 12 held-out), all 48 hash-bound implementation-assistant reviews; existing checkpoints preserved. The bounded continuation stopped on EMP-02 HTTP429, requested1087 tokens versus reported1000TPM while headers showed8000. No original known TPM failures were replayed. Remaining: nine TPM errors, one transient error, one daily-quota error and one pending question. No further provider calls are scheduled.
+- Provider validation: CONCLUDED at50/60saved drafts (37development,13held-out); all50reviews bound to actual answer hashes. All60questions attempted,10Qwen verification errors remain,0pending. TPR-02 rejected1206tokens against1000TPM despite8000TPM headers; earlier nine failures were not replayed. No further provider calls or automatic retries are scheduled. See `docs/PROVIDER_LIMITS.md` and separate safe split reports.
 
 Deployment instructions are in `docs/HOSTING.md`. Later verification results replace pending entries only when observed.

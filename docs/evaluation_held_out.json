@@ -1,0 +1,60 @@
+{
+  "split": "held_out",
+  "phase": "partial",
+  "run_status": "Concluded; no further provider calls scheduled",
+  "frozen_config_sha256": "51aa800d688230212f9b0a34ad165193851a8c5a7a414da981a8b42acd253da2",
+  "review_disclosure": "Codex-assisted implementation-assistant evaluations; not independent human validation",
+  "retrieval": {
+    "recall_at10": {
+      "bm25": 0.7875,
+      "dense": 0.7958333333333333,
+      "hybrid": 0.8416666666666667
+    },
+    "recall_at8": {
+      "bm25": 0.7375,
+      "dense": 0.7958333333333333,
+      "hybrid": 0.825
+    },
+    "scored_questions_with_expected_sections": 20
+  },
+  "answers": {
+    "expected_questions": 20,
+    "completed": 13,
+    "provider_or_missing_errors": 7,
+    "provider_or_missing_error_rate": 0.35,
+    "terminal_errors": 7,
+    "unfinished_or_missing": 0,
+    "failure_reasons": {
+      "rate_limited": 7
+    },
+    "provider_http_error_count": 7,
+    "processing_error_rate_over_expected": 0.35,
+    "processing_error_rate_over_finished_attempts": 0.35,
+    "abstention_precision": 0.0,
+    "abstention_recall_including_failures": 0.0,
+    "citation_provenance_validity": 1.0,
+    "average_latency_seconds": 143.37650000000139,
+    "semantic_metrics": {
+      "reviewed_count": 13,
+      "reviewer_types": [
+        "Codex-assisted rubric review (implementation assistant; not independent human)"
+      ],
+      "answer_correctness": 0.07692307692307693,
+      "correct_reviewed_over_all_expected": 0.05,
+      "required_fact_coverage": 0.6304347826086957,
+      "citation_semantic_support": 0.8666666666666667,
+      "unsupported_claim_rate": 0.08695652173913043,
+      "fabricated_certification_count": 0
+    },
+    "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+  },
+  "counts": {
+    "correct": 1,
+    "facts_covered": 29,
+    "facts_total": 46,
+    "citations_supported": 26,
+    "citations_total": 30,
+    "unsupported_claims": 4,
+    "claims_total": 46
+  }
+}

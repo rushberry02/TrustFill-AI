@@ -1,0 +1,60 @@
+{
+  "split": "overall",
+  "phase": "partial",
+  "run_status": "Concluded; no further provider calls scheduled",
+  "frozen_config_sha256": "51aa800d688230212f9b0a34ad165193851a8c5a7a414da981a8b42acd253da2",
+  "review_disclosure": "Codex-assisted implementation-assistant evaluations; not independent human validation",
+  "retrieval": {
+    "recall_at10": {
+      "bm25": 0.6887812752219532,
+      "dense": 0.7843422114608555,
+      "hybrid": 0.81908797417272
+    },
+    "recall_at8": {
+      "bm25": 0.6566989507667473,
+      "dense": 0.7815173527037934,
+      "hybrid": 0.7950766747376917
+    },
+    "scored_questions_with_expected_sections": 59
+  },
+  "answers": {
+    "expected_questions": 60,
+    "completed": 50,
+    "provider_or_missing_errors": 10,
+    "provider_or_missing_error_rate": 0.16666666666666666,
+    "terminal_errors": 10,
+    "unfinished_or_missing": 0,
+    "failure_reasons": {
+      "rate_limited": 10
+    },
+    "provider_http_error_count": 10,
+    "processing_error_rate_over_expected": 0.16666666666666666,
+    "processing_error_rate_over_finished_attempts": 0.16666666666666666,
+    "abstention_precision": 0.8571428571428571,
+    "abstention_recall_including_failures": 0.6,
+    "citation_provenance_validity": 0.9636363636363636,
+    "average_latency_seconds": 162.1984000000016,
+    "semantic_metrics": {
+      "reviewed_count": 50,
+      "reviewer_types": [
+        "Codex-assisted rubric review (implementation assistant; not independent human)"
+      ],
+      "answer_correctness": 0.4,
+      "correct_reviewed_over_all_expected": 0.3333333333333333,
+      "required_fact_coverage": 0.6835443037974683,
+      "citation_semantic_support": 0.9363636363636364,
+      "unsupported_claim_rate": 0.05128205128205128,
+      "fabricated_certification_count": 0
+    },
+    "note": "Semantic metrics depend on the explicitly labelled reviewer type; they are not deterministic correctness measurements. Errors are not abstentions."
+  },
+  "counts": {
+    "correct": 20,
+    "facts_covered": 108,
+    "facts_total": 158,
+    "citations_supported": 103,
+    "citations_total": 110,
+    "unsupported_claims": 8,
+    "claims_total": 156
+  }
+}
