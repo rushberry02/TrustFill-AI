@@ -1,0 +1,78 @@
+{
+  "verified_utc": "2026-12-15T12:46:57.176506+00:00",
+  "url": "https://trustfill-ai.streamlit.app/",
+  "application_commit_verified": "a333dcc",
+  "scope": "Landing presentation in hosting/demo_ui.py only; unchanged backend, frozen answering pipeline, evaluation configuration and reviewer functions. Existing password length threshold, constant-time comparison and session entry logic retained; disabled private sign-in is hidden.",
+  "desktop": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "feature_cards_in_one_row": true,
+    "horizontal_overflow": false,
+    "primary_button_size": [
+      240,
+      48
+    ]
+  },
+  "mobile": {
+    "viewport": [
+      390,
+      844
+    ],
+    "feature_cards_stacked": true,
+    "horizontal_overflow": false,
+    "primary_button_width": 306.4,
+    "primary_button_height": 48,
+    "primary_button_top": 498.16,
+    "workflow_and_statistics_reachable_by_scrolling": true
+  },
+  "narrow_mobile": {
+    "viewport": [
+      320,
+      740
+    ],
+    "horizontal_overflow": false,
+    "primary_button_size": [
+      236,
+      48
+    ],
+    "all_child_content_within_container": true
+  },
+  "hosted_checks": {
+    "brand_and_shield_visible": true,
+    "hero_and_subtitle_verified": true,
+    "three_feature_cards_verified": true,
+    "workflow_five_steps_verified": true,
+    "statistics": [
+      60,
+      12,
+      50
+    ],
+    "private_sign_in_absent_when_disabled": true,
+    "prepared_answers_disclosed": true,
+    "live_generation_disabled_disclosed": true,
+    "demo_login_succeeded": true,
+    "initial_approvals": 0,
+    "citation_visible": true,
+    "confidence_score": 92,
+    "edit_approval_audit_controls_present": true,
+    "landing_styles_removed_on_entering_demo": true
+  },
+  "regression_tests_passed": 50,
+  "additional_offline_landing_checks": [
+    "expected copy",
+    "disabled sign-in hidden",
+    "one-click session entry",
+    "wrong private password rejected"
+  ],
+  "frozen_answering_sha256": "51aa800d688230212f9b0a34ad165193851a8c5a7a414da981a8b42acd253da2",
+  "reviewer_functions_unchanged": [
+    "clear_login",
+    "request",
+    "show_result",
+    "render_demo"
+  ],
+  "provider_calls": 0,
+  "live_generation_tested": false
+}

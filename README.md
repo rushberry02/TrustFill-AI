@@ -19,7 +19,9 @@ Start the app locally, then click **Demo Login**. No credentials are required. T
 
 Prepared drafts are labelled **previously generated**. They were checked against source quotations by the implementation assistant and require your approval. They are not independent human validation or representative accuracy evidence. Controlled live generation is disabled by default; when configured it allows one selected question per session and two attempts per UTC day across the server. Cached review continues without Groq. Download your work before leaving: sessions expire after two hours and free hosting storage is temporary.
 
-![Actual Demo Login screen](docs/screenshots/demo-login.png)
+![Actual hosted Demo Login screen](docs/screenshots/demo-login.png)
+
+[Mobile landing view](docs/screenshots/demo-login-mobile.png) ? [Desktop and mobile verification](docs/landing_verification.json)
 
 ## Problem and solution
 
